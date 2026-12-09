@@ -1,0 +1,105 @@
+name: Publicar en cPanel
+
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Enviar al servidor de producción (desmarcado solo verifica el paquete)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Preparar y publicar el sitio
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency:
+      group: kool-cpanel-production
+      cancel-in-progress: false
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      RELEASE_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '26'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar y empaquetar cPanel
+        env:
+          KOOL_STANDALONE_BUILD: '1'
+          NEXT_PUBLIC_WHATSAPP_E164: ${{ vars.NEXT_PUBLIC_WHATSAPP_E164 }}
+          NEXT_PUBLIC_GA4_ID: ${{ vars.NEXT_PUBLIC_GA4_ID }}
+          NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+        run: |
+          npm run build
+          cp -R public .next/standalone/
+          cp -R .next/static .next/standalone/.next/
+          cp data/products.json .next/standalone/products.seed.json
+          cp deploy/cpanel/server.js .next/standalone/cpanel-start.js
+          tar -czf "$RUNNER_TEMP/$RELEASE_ID.tar.gz" -C .next/standalone .
+
+      - name: Probar el paquete y el archivo de arranque
+        shell: bash
+        run: |
+          test_home="$(mktemp -d)"
+          mkdir -p "$test_home/koolimports-app/incoming"
+          cp "$RUNNER_TEMP/$RELEASE_ID.tar.gz" "$test_home/koolimports-app/incoming/"
+          HOME="$test_home" bash deploy/cpanel/release.sh "$RELEASE_ID"
+          HOSTNAME=127.0.0.1 PORT=3000 node "$test_home/koolimports-app/server.js" &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --max-time 15 --retry 15 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:3000/
+          for route in /catalogo /admin/login /sitemap.xml /brand/Favicon-Kool.png; do
+            curl --fail --silent --show-error --max-time 15 --output /dev/null "http://127.0.0.1:3000$route"
+          done
+
+      - name: Transferir y activar la publicación
+        if: inputs.publicar
+        shell: bash
+        env:
+          SSH_HOST: ${{ vars.CPANEL_SSH_HOST }}
+          SSH_PORT: ${{ vars.CPANEL_SSH_PORT }}
+          SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
+          SSH_KEY: ${{ secrets.CPANEL_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.CPANEL_SSH_KNOWN_HOSTS }}
+        run: |
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$SSH_PORT" =~ ^[0-9]{1,5}$ ]]
+          [[ "$SSH_USER" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*$ ]]
+          test -n "$SSH_KEY" && test -n "$SSH_KNOWN_HOSTS"
+
+          credentials="$(mktemp -d)"
+          trap 'rm -rf -- "$credentials"' EXIT
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$credentials/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$credentials/known_hosts"
+          connection=(-i "$credentials/key" -o "UserKnownHostsFile=$credentials/known_hosts" -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15)
+
+          ssh "${connection[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "cd \"\$HOME/koolimports-app\" && umask 077 && mkdir -p incoming && cat > incoming/$RELEASE_ID.tar.gz" \
+            < "$RUNNER_TEMP/$RELEASE_ID.tar.gz"
+          ssh "${connection[@]}" -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" bash -s -- "$RELEASE_ID" < deploy/cpanel/release.sh
+
+      - name: Verificar el sitio publicado por HTTPS
+        if: inputs.publicar
+        shell: bash
+        run: |
+          for route in /brand/Favicon-Kool.png / /catalogo /admin/login /sitemap.xml; do
+            curl --fail --silent --show-error --max-time 15 --retry 8 --retry-all-errors --retry-delay 3 --output /dev/null "https://koolimports.com$route"
+          done
