@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Ilustración técnica de teclado mecánico compacto 75 por ciento con perilla metálica">
+  <!-- Sombra de contacto plana -->
+  <polygon points="104,552 712,552 736,580 80,580" fill="#DCE5F5"/>
+  <!-- Cable/receptor inalámbrico 2.4GHz superior -->
+  <rect x="618" y="218" width="44" height="22" fill="#0B101B"/>
+  <rect x="628" y="206" width="24" height="12" fill="#0047FF"/>
+  <!-- Chasis aluminio CNC 75% Gasket -->
+  <rect x="88" y="268" width="624" height="268" fill="#0B101B"/>
+  <polygon points="88,268 712,268 698,284 102,284" fill="#263654"/>
+  <!-- Cavidad interna de placa Gasket -->
+  <rect x="110" y="290" width="580" height="224" fill="#172238"/>
+  <!-- Fila 1: Esc azul eléctrico + F-keys + Perilla rotativa metálica -->
+  <rect x="122" y="302" width="42" height="36" fill="#0047FF"/>
+  <rect x="174" y="302" width="38" height="36" fill="#DCE6FA"/>
+  <rect x="218" y="302" width="38" height="36" fill="#DCE6FA"/>
+  <rect x="262" y="302" width="38" height="36" fill="#DCE6FA"/>
+  <rect x="306" y="302" width="38" height="36" fill="#DCE6FA"/>
+  <rect x="356" y="302" width="38" height="36" fill="#2A3B5C"/>
+  <rect x="400" y="302" width="38" height="36" fill="#2A3B5C"/>
+  <rect x="444" y="302" width="38" height="36" fill="#2A3B5C"/>
+  <rect x="488" y="302" width="38" height="36" fill="#2A3B5C"/>
+  <rect x="538" y="302" width="38" height="36" fill="#DCE6FA"/>
+  <rect x="582" y="302" width="38" height="36" fill="#DCE6FA"/>
+  <!-- Perilla rotativa anodizada -->
+  <circle cx="656" cy="320" r="22" fill="#FFFFFF"/>
+  <circle cx="656" cy="320" r="15" fill="#0047FF"/>
+  <rect x="654" y="306" width="4" height="12" fill="#FFFFFF"/>
+  <!-- Fila 2 numérica -->
+  <rect x="122" y="346" width="38" height="36" fill="#2A3B5C"/>
+  <rect x="166" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="210" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="254" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="298" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="342" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="386" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="430" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="474" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="518" y="346" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="562" y="346" width="66" height="36" fill="#2A3B5C"/>
+  <rect x="636" y="346" width="42" height="36" fill="#2A3B5C"/>
+  <!-- Fila 3 alfanumérica -->
+  <rect x="122" y="390" width="54" height="36" fill="#2A3B5C"/>
+  <rect x="182" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="226" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="270" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="314" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="358" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="402" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="446" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="490" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="534" y="390" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="578" y="390" width="50" height="36" fill="#0047FF"/>
+  <rect x="636" y="390" width="42" height="36" fill="#2A3B5C"/>
+  <!-- Fila 4 home row + Enter azul -->
+  <rect x="122" y="434" width="66" height="36" fill="#2A3B5C"/>
+  <rect x="194" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="238" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="282" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="326" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="370" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="414" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="458" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="502" y="434" width="38" height="36" fill="#FFFFFF"/>
+  <rect x="546" y="434" width="82" height="36" fill="#0047FF"/>
+  <rect x="636" y="434" width="42" height="36" fill="#2A3B5C"/>
+  <!-- Fila 5 barra espaciadora + flechas -->
+  <rect x="122" y="478" width="48" height="30" fill="#2A3B5C"/>
+  <rect x="176" y="478" width="48" height="30" fill="#2A3B5C"/>
+  <rect x="230" y="478" width="48" height="30" fill="#2A3B5C"/>
+  <rect x="284" y="478" width="194" height="30" fill="#0047FF"/>
+  <rect x="484" y="478" width="44" height="30" fill="#2A3B5C"/>
+  <rect x="534" y="478" width="32" height="30" fill="#DCE6FA"/>
+  <rect x="572" y="478" width="32" height="30" fill="#DCE6FA"/>
+  <rect x="610" y="478" width="32" height="30" fill="#DCE6FA"/>
+  <rect x="648" y="478" width="30" height="30" fill="#DCE6FA"/>
+</svg>

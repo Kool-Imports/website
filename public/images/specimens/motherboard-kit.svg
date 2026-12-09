@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Ilustración técnica de tarjeta madre ATX con disipadores VRM y módulos DDR5">
+  <!-- Sombra de contacto plana -->
+  <polygon points="180,688 620,688 648,712 152,712" fill="#DCE5F5"/>
+  <!-- PCB negro mate formato ATX -->
+  <rect x="176" y="116" width="448" height="568" fill="#0B101B"/>
+  <!-- Tornillos de montaje ATX en esquinas -->
+  <circle cx="198" cy="138" r="8" fill="#6E84AB"/>
+  <circle cx="602" cy="138" r="8" fill="#6E84AB"/>
+  <circle cx="198" cy="662" r="8" fill="#6E84AB"/>
+  <circle cx="602" cy="662" r="8" fill="#6E84AB"/>
+  <!-- Disipador VRM izquierdo mecanizado -->
+  <rect x="200" y="164" width="88" height="212" fill="#23324F"/>
+  <rect x="200" y="164" width="24" height="212" fill="#0047FF"/>
+  <rect x="236" y="184" width="38" height="8" fill="#DCE6FA"/>
+  <rect x="236" y="204" width="38" height="8" fill="#6E84AB"/>
+  <!-- Disipador VRM superior -->
+  <rect x="300" y="136" width="164" height="56" fill="#1C2942"/>
+  <rect x="300" y="136" width="164" height="12" fill="#32466B"/>
+  <!-- Socket CPU central -->
+  <rect x="316" y="216" width="128" height="140" fill="#162033"/>
+  <rect x="334" y="234" width="92" height="104" fill="#DCE6FA"/>
+  <rect x="352" y="252" width="56" height="68" fill="#23324F"/>
+  <!-- 4 ranuras DIMM DDR5 -->
+  <rect x="482" y="168" width="14" height="208" fill="#0047FF"/>
+  <rect x="506" y="168" width="14" height="208" fill="#1F2E4A"/>
+  <rect x="530" y="168" width="14" height="208" fill="#0047FF"/>
+  <rect x="554" y="168" width="14" height="208" fill="#1F2E4A"/>
+  <!-- Conector ATX 24 pines -->
+  <rect x="584" y="212" width="22" height="116" fill="#DCE6FA"/>
+  <!-- Ranura PCIe x16 reforzada en acero -->
+  <rect x="212" y="418" width="286" height="24" fill="#DCE6FA"/>
+  <rect x="220" y="424" width="270" height="12" fill="#0B101B"/>
+  <!-- Escudo térmico M.2 NVMe -->
+  <rect x="212" y="462" width="236" height="44" fill="#1E2C46"/>
+  <rect x="212" y="462" width="56" height="44" fill="#0047FF"/>
+  <!-- Segunda ranura PCIe y segundo M.2 -->
+  <rect x="212" y="532" width="286" height="18" fill="#23324F"/>
+  <rect x="212" y="572" width="236" height="38" fill="#182338"/>
+  <!-- Disipador de Chipset PCH -->
+  <rect x="472" y="484" width="118" height="126" fill="#23324F"/>
+  <polygon points="472,484 590,484 590,544 472,610" fill="#0047FF"/>
+  <rect x="492" y="568" width="64" height="10" fill="#FFFFFF"/>
+  <!-- Batería CMOS y cabeceras inferiores -->
+  <circle cx="348" cy="640" r="18" fill="#DCE6FA"/>
+  <rect x="412" y="636" width="178" height="14" fill="#1E2C46"/>
+</svg>
