@@ -5,7 +5,7 @@ import { getPublishedCategories } from '@/data/categories';
 import { readProducts } from '@/lib/storage';
 import { buildGeneralAdvisorWhatsAppUrl } from '@/lib/whatsapp';
 import { HomeHeroPlinth } from '@/components/HomeHeroPlinth';
-import { KoolLogoMark } from '@/components/SiteHeader';
+import { KoolLogoMark } from '@/components/KoolBrand';
 import { ProductSpecimenCard } from '@/components/ProductSpecimenCard';
 
 export const dynamic = 'force-dynamic';

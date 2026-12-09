@@ -40,7 +40,8 @@
   --step-display: clamp(2.5rem, 1.35rem + 4.7vw, 5.125rem);       /* 40-82px */
 
   /* Márgenes exteriores iguales en todo el sitio */
-  --margin: clamp(1.125rem, 2.4vw, 2.25rem);
+  --content-max: 100rem;
+  --margin: clamp(1.125rem, 4.25vw, 4rem);
   --gutter: clamp(0.85rem, 1.35vw, 1.375rem);
   --section-gap: clamp(4.5rem, 8.5vw, 8.5rem);
 
@@ -232,7 +233,7 @@ small {
 /* Marco y retícula responsiva de 12 columnas */
 .wrap {
   padding-inline: var(--margin);
-  max-width: 1840px;
+  max-width: var(--content-max);
   margin-inline: auto;
 }
 
@@ -416,7 +417,7 @@ small {
   gap: 0.85rem;
   min-height: 76px;
   padding-inline: var(--margin);
-  max-width: 1840px;
+  max-width: var(--content-max);
   margin-inline: auto;
   border: 1px solid transparent;
   border-radius: 0;
@@ -450,6 +451,16 @@ small {
   box-shadow:
     0 12px 32px rgba(11, 16, 27, 0.1),
     0 2px 8px rgba(11, 16, 27, 0.04);
+}
+
+@media (max-width: 360px) {
+  .site-header[data-scrolled='true'] {
+    padding-inline: 0.5rem;
+  }
+
+  .site-header[data-scrolled='true'] .header-inner {
+    padding-inline: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2657,45 +2668,24 @@ dialog::backdrop {
   }
 }
 
+.kool-logo {
+  display: block;
+  width: clamp(7.5rem, 17dvw, 11.25rem);
+  height: auto;
+}
+
+.site-menu-wordmark .kool-logo,
+.admin-sidebar-brand .kool-logo {
+  background: #fff;
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.25rem;
+}
+
 .kool-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   flex-shrink: 0;
 }
 
-.site-wordmark {
-  gap: 0.6rem;
-}
-
-.site-wordmark-stack {
-  display: flex;
-  flex-direction: column;
-  line-height: 0.98;
-  color: var(--ink);
-}
-
-.site-wordmark-stack strong {
-  font-size: 1.12rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.site-wordmark-stack span {
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-.site-wordmark-stack--dark strong {
-  color: #ffffff;
-}
-
-.site-wordmark-stack--dark span {
-  color: #96a7c2;
-}
 
 .header-cta-btn {
   border-radius: 10px;
@@ -2795,7 +2785,7 @@ dialog::backdrop {
   max-width: 460px;
 }
 
-.hero-v2-stamp .kool-mark svg {
+.hero-v2-stamp .kool-mark {
   width: 28px;
   height: 28px;
 }

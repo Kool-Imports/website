@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { KoolLogoMark } from '@/components/SiteHeader';
+import { KoolLogo } from '@/components/KoolBrand';
 
 export function AdminLoginForm() {
   const router = useRouter();
@@ -41,11 +41,8 @@ export function AdminLoginForm() {
     <div className="admin-login-page">
       <div className="admin-login-card">
         <div className="admin-login-brand">
-          <KoolLogoMark />
-          <div>
-            <strong>KOOL IMPORTS</strong>
-            <span>Portal Interno de Administración</span>
-          </div>
+          <KoolLogo />
+          <span>Portal Interno de Administración</span>
         </div>
 
         <h1>Iniciar sesión</h1>

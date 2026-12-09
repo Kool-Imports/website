@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { KoolLogo } from '@/components/KoolBrand';
 import { useQuote } from '@/context/QuoteContext';
 
 const NAV_LINKS = [
@@ -16,21 +17,6 @@ const MOBILE_EXTRA_LINKS = [
   { href: '/nuevas-importaciones', label: 'Nuevas importaciones' },
   { href: '/contacto', label: 'Contacto' },
 ] as const;
-
-export function KoolLogoMark() {
-  return (
-    <span className="kool-mark" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-        <rect width="36" height="36" rx="9" fill="#0047FF" />
-        <rect x="8" y="8" width="9" height="20" rx="2.5" fill="#FFFFFF" />
-        <path
-          d="M20.5 8h7.5l-6.5 9.5L28.5 28h-7.8l-5.2-8.2V17.4L20.5 8Z"
-          fill="#CFE0FF"
-        />
-      </svg>
-    </span>
-  );
-}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -125,11 +111,7 @@ export function SiteHeader() {
       >
         <div ref={innerRef} className="header-inner">
           <Link href="/" className="site-wordmark" aria-label="KOOL IMPORTS — Ir al inicio">
-            <KoolLogoMark />
-            <span className="site-wordmark-stack">
-              <strong>KOOL</strong>
-              <span>IMPORTS</span>
-            </span>
+            <KoolLogo alt="" />
           </Link>
 
           <nav className="site-nav" aria-label="Principal">
@@ -164,11 +146,7 @@ export function SiteHeader() {
                   aria-label="KOOL IMPORTS — Ir al inicio"
                   onClick={handleLinkClick}
                 >
-                  <KoolLogoMark />
-                  <span className="site-wordmark-stack site-wordmark-stack--dark">
-                    <strong>KOOL</strong>
-                    <span>IMPORTS</span>
-                  </span>
+                  <KoolLogo alt="" />
                 </Link>
                 <button
                   type="button"

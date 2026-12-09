@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { SITE_CONFIG } from '@/config/site';
 import { useQuote } from '@/context/QuoteContext';
 import { buildGeneralAdvisorWhatsAppUrl } from '@/lib/whatsapp';
-import { KoolLogoMark } from '@/components/SiteHeader';
+import { KoolLogo } from '@/components/KoolBrand';
 
 export function SiteFooter() {
   const { openDrawer } = useQuote();
@@ -16,11 +16,7 @@ export function SiteFooter() {
           <div className="footer-light-grid">
             <div className="footer-brand-col">
               <Link href="/" className="site-wordmark" aria-label="KOOL IMPORTS — Ir al inicio">
-                <KoolLogoMark />
-                <span className="site-wordmark-stack">
-                  <strong>KOOL</strong>
-                  <span>IMPORTS</span>
-                </span>
+                <KoolLogo alt="" />
               </Link>
               <p className="footer-light-desc">
                 Tecnología · Gaming · Espacios

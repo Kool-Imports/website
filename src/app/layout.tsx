@@ -7,6 +7,9 @@ import { PublicChrome } from '@/components/PublicChrome';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  icons: {
+    icon: { url: '/brand/Favicon-Kool.png', type: 'image/png', sizes: '500x500' },
+  },
   title: {
     default: 'KOOL IMPORTS | Importadores Directos y Mayoristas de Tecnología en Colombia',
     template: '%s | KOOL IMPORTS',

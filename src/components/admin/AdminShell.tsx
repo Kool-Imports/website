@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { KoolLogoMark } from '@/components/SiteHeader';
+import { KoolLogo } from '@/components/KoolBrand';
 
 interface AdminShellProps {
   userEmail: string;
@@ -36,11 +36,8 @@ export function AdminShell({
     <div className="admin-shell">
       <aside className="admin-sidebar" aria-label="Navegación del portal interno">
         <Link href="/admin" className="admin-sidebar-brand">
-          <KoolLogoMark />
-          <div>
-            <strong>KOOL IMPORTS</strong>
-            <span>Portal interno B2B</span>
-          </div>
+          <KoolLogo />
+          <span>Portal interno B2B</span>
         </Link>
 
         <nav className="admin-nav">
