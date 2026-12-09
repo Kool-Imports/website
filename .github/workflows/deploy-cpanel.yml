@@ -52,6 +52,7 @@ jobs:
           cp -R .next/static .next/standalone/.next/
           cp data/products.json .next/standalone/products.seed.json
           cp deploy/cpanel/server.js .next/standalone/cpanel-start.js
+          cp deploy/cpanel/configurar-admin.sh .next/standalone/configurar-admin.sh
           tar -czf "$RUNNER_TEMP/$RELEASE_ID.tar.gz" -C .next/standalone .
 
       - name: Probar el paquete y el archivo de arranque
@@ -61,6 +62,7 @@ jobs:
           mkdir -p "$test_home/koolimports-app/incoming"
           cp "$RUNNER_TEMP/$RELEASE_ID.tar.gz" "$test_home/koolimports-app/incoming/"
           HOME="$test_home" bash deploy/cpanel/release.sh "$RELEASE_ID"
+          bash "$test_home/koolimports-app/configurar-admin.sh" test@example.test > /dev/null
           HOSTNAME=127.0.0.1 PORT=3000 node "$test_home/koolimports-app/server.js" &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
@@ -68,6 +70,21 @@ jobs:
           for route in /catalogo /admin/login /sitemap.xml /brand/Favicon-Kool.png; do
             curl --fail --silent --show-error --max-time 15 --output /dev/null "http://127.0.0.1:3000$route"
           done
+          node - "$test_home/koolimports-app/shared/admin.env" <<'NODE'
+          const assert = require('node:assert/strict');
+          const { readFileSync } = require('node:fs');
+          const { parseEnv } = require('node:util');
+          const env = parseEnv(readFileSync(process.argv[2], 'utf8'));
+          (async () => {
+            const response = await fetch('http://127.0.0.1:3000/api/admin/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD }),
+            });
+            assert.equal(response.status, 200);
+            assert.match(response.headers.get('set-cookie') ?? '', /^kool_admin_session=/);
+          })().catch((error) => { console.error(error); process.exitCode = 1; });
+          NODE
 
       - name: Transferir y activar la publicación
         if: inputs.publicar

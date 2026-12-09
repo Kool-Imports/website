@@ -15,6 +15,7 @@ mkdir "$release"
 tar -xzf "$archive" -C "$release"
 test -f "$release/server.js"
 test -f "$release/cpanel-start.js"
+test -f "$release/configurar-admin.sh"
 test -f "$release/public/brand/Favicon-Kool.png"
 
 if [[ ! -e shared/data/products.json ]]; then
@@ -23,6 +24,7 @@ if [[ ! -e shared/data/products.json ]]; then
 fi
 
 install -m 600 "$release/cpanel-start.js" "server.js.$release_id"
+install -m 700 "$release/configurar-admin.sh" configurar-admin.sh
 ln -s "$release" "current.$release_id"
 mv -Tf "current.$release_id" current
 mv -f "server.js.$release_id" server.js
