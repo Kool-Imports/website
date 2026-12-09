@@ -1,10 +1,16 @@
-export function KoolLogo({ alt = 'KOOL IMPORTS' }: { alt?: string }) {
+export function KoolLogo({
+  alt = 'KOOL IMPORTS',
+  variant = 'color',
+}: {
+  alt?: string;
+  variant?: 'color' | 'white';
+}) {
   return (
     <img
       className="kool-logo"
-      src="/brand/Logo-Kool-Imports.svg"
-      width={275}
-      height={80}
+      src={variant === 'white' ? '/brand/Logo-Kool-Marca-Blanco.png' : '/brand/Logo-Kool-Marca-Color.png'}
+      width={1115}
+      height={376}
       alt={alt}
     />
   );

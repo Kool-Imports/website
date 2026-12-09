@@ -36,7 +36,7 @@ export function AdminShell({
     <div className="admin-shell">
       <aside className="admin-sidebar" aria-label="Navegación del portal interno">
         <Link href="/admin" className="admin-sidebar-brand">
-          <KoolLogo />
+          <KoolLogo variant="white" />
           <span>Portal interno B2B</span>
         </Link>
 

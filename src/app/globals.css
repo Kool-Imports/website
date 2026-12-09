@@ -3,34 +3,49 @@
    Reglas aplicadas: tasteskill v2 + Emil Kowalski Design Eng + Modern Web Guidance
    ========================================================================== */
 
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/brand/SpaceGrotesk-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
+  --brand-blue: #3871c1;
+  --brand-cyan: #00adef;
+  --brand-sky: #9cd7f3;
+  --brand-navy: #12243e;
   --bg: #ffffff;
-  --surface: #f1f5fb;
-  --field-ice: #dce7fa;
-  --field-slate: #e6ecf7;
-  --field-ink: #0b101b;
-  --field-ink-surface: #162033;
+  --surface: #eef7fc;
+  --field-ice: #def1fb;
+  --field-slate: #e8f1f8;
+  --field-ink: var(--brand-navy);
+  --field-ink-surface: #1c3554;
 
-  --ink: #0b101b;
-  --muted: #465368;
-  --ink-on-dark: #f5f8fd;
-  --muted-on-dark: #c5d1e6;
+  --ink: var(--brand-navy);
+  --muted: #415671;
+  --ink-on-dark: #ffffff;
+  --muted-on-dark: #c2d6e9;
+  --border: #cbdcec;
+  --control-border: #6b8198;
 
-  --accent: #0047ff;
-  --accent-strong: #0035c9;
+  --accent: var(--brand-blue);
+  --accent-strong: #285795;
+  --accent-text: var(--accent-strong);
   --accent-ink: #ffffff;
 
   --status-ok-bg: #dff4ea;
   --status-ok-ink: #0c5132;
-  --status-new-bg: #dce7fa;
-  --status-new-ink: #0035c9;
-  --status-soon-bg: #eceff5;
-  --status-soon-ink: #2c384b;
+  --status-new-bg: var(--field-ice);
+  --status-new-ink: var(--accent-text);
+  --status-soon-bg: var(--field-slate);
+  --status-soon-ink: var(--ink);
   --status-error: #c5221f;
   --status-error-bg: #fce8e6;
   --status-valid: #137333;
 
-  --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 
   /* Escala tipográfica estricta en 5 pasos (body 17-18px, contraste claro) */
   --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);      /* 14-15px */
@@ -392,7 +407,7 @@ small {
     background-color: var(--field-ice);
   }
   .text-link:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
 
@@ -415,7 +430,7 @@ small {
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
-  min-height: 76px;
+  min-height: 90px;
   padding-inline: var(--margin);
   max-width: var(--content-max);
   margin-inline: auto;
@@ -440,17 +455,17 @@ small {
 
 .site-header[data-scrolled='true'] .header-inner {
   pointer-events: auto;
-  min-height: 62px;
+  min-height: 80px;
   max-width: 1360px;
   padding-inline: clamp(1rem, 2vw, 1.5rem);
   border-radius: 16px;
   background-color: rgba(255, 255, 255, 0.88);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
-  border-color: rgba(11, 16, 27, 0.1);
+  border-color: rgba(18, 36, 62, 0.1);
   box-shadow:
-    0 12px 32px rgba(11, 16, 27, 0.1),
-    0 2px 8px rgba(11, 16, 27, 0.04);
+    0 12px 32px rgba(18, 36, 62, 0.1),
+    0 2px 8px rgba(18, 36, 62, 0.04);
 }
 
 @media (max-width: 360px) {
@@ -518,7 +533,7 @@ small {
   border-radius: 10px;
   background-color: var(--surface);
   color: var(--ink);
-  border: 1px solid rgba(11, 16, 27, 0.08);
+  border: 1px solid rgba(18, 36, 62, 0.08);
   cursor: pointer;
   transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease;
 }
@@ -546,7 +561,7 @@ small {
 }
 
 .site-menu::backdrop {
-  background-color: rgba(11, 16, 27, 0.65);
+  background-color: rgba(18, 36, 62, 0.65);
 }
 
 .site-menu:not(:is(:popover-open, .\:popover-open)) {
@@ -630,7 +645,7 @@ small {
 
 .site-menu a[aria-current='page'] {
   font-weight: 700;
-  color: #6ea0ff;
+  color: var(--brand-sky);
   text-decoration: none;
 }
 
@@ -645,7 +660,7 @@ small {
 
 .site-menu-mobile-note {
   font-size: 0.82rem;
-  color: #96a7c2;
+  color: var(--muted-on-dark);
   text-align: center;
 }
 
@@ -731,7 +746,7 @@ small {
   height: 24px;
   padding-inline: 0.4rem;
   background-color: var(--bg);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.85rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -855,7 +870,7 @@ small {
   padding: 0.7rem 0.9rem;
   background-color: var(--surface);
   color: var(--ink);
-  border: 2px solid transparent;
+  border: 1px solid var(--control-border);
   border-radius: 0;
   font-family: var(--font-sans);
   font-size: var(--step-body);
@@ -877,7 +892,8 @@ textarea.form-control {
 }
 
 .form-control:focus-visible {
-  outline: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-color: var(--accent);
 }
 
@@ -1022,7 +1038,7 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(11, 16, 27, 0.58);
+  background-color: rgba(18, 36, 62, 0.58);
 }
 
 .quote-dialog {
@@ -1650,7 +1666,7 @@ dialog::backdrop {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   border-radius: 18px;
   background:
-    radial-gradient(560px 260px at 95% 0%, rgba(0, 71, 255, 0.22), transparent 65%),
+    radial-gradient(560px 260px at 95% 0%, rgba(0, 173, 239, 0.22), transparent 65%),
     var(--field-ink-surface);
   border: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
@@ -1672,7 +1688,7 @@ dialog::backdrop {
   margin-top: 0.55rem;
   font-size: 0.94rem;
   line-height: 1.52;
-  color: #b7c6dd;
+  color: var(--muted-on-dark);
 }
 
 .footer-cta-actions {
@@ -1722,11 +1738,11 @@ dialog::backdrop {
   margin-top: 0.85rem;
   font-size: 0.92rem;
   line-height: 1.58;
-  color: #a9b9d1;
+  color: var(--muted-on-dark);
 }
 
 .footer-strong {
-  color: #f5f8fd;
+  color: var(--ink-on-dark);
   font-weight: 600;
 }
 
@@ -1736,7 +1752,7 @@ dialog::backdrop {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6ea0ff;
+  color: var(--brand-sky);
 }
 
 .footer-col-title {
@@ -1761,7 +1777,7 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  color: #c6d3e7;
+  color: var(--muted-on-dark);
   font-size: 0.94rem;
   text-decoration: none;
   transition: color var(--t-hover) ease;
@@ -1779,20 +1795,20 @@ dialog::backdrop {
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(110, 160, 255, 0.55);
+  text-decoration-color: rgba(156, 215, 243, 0.55);
   text-underline-offset: 0.24em;
   width: fit-content;
 }
 
 .footer-small-note {
   font-size: 0.84rem;
-  color: #96a7c2;
+  color: var(--muted-on-dark);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .footer-links a:hover,
   .footer-email-link:hover {
-    color: #7eaaff;
+    color: var(--brand-sky);
   }
 }
 
@@ -1811,18 +1827,18 @@ dialog::backdrop {
 
 .footer-copyright {
   font-size: 0.84rem;
-  color: #96a7c2;
+  color: var(--muted-on-dark);
 }
 
 .footer-credits-details {
   font-size: 0.82rem;
-  color: #96a7c2;
+  color: var(--muted-on-dark);
   max-width: 68ch;
 }
 
 .footer-credits-details summary {
   cursor: pointer;
-  color: #b7c6dd;
+  color: var(--muted-on-dark);
   font-weight: 500;
   list-style: none;
   display: inline-flex;
@@ -1837,7 +1853,7 @@ dialog::backdrop {
 .footer-credits-details summary::after {
   content: '+';
   font-weight: 700;
-  color: #6ea0ff;
+  color: var(--brand-sky);
 }
 
 .footer-credits-details[open] summary::after {
@@ -1847,11 +1863,11 @@ dialog::backdrop {
 .footer-credits-body {
   margin-top: 0.65rem;
   line-height: 1.55;
-  color: #96a7c2;
+  color: var(--muted-on-dark);
 }
 
 .footer-credits-body a {
-  color: #d6e2f5;
+  color: var(--muted-on-dark);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -1883,14 +1899,19 @@ dialog::backdrop {
   background-color: var(--surface);
   padding: 1.5rem;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
   gap: 1rem;
   align-items: end;
 }
 
-@media (max-width: 980px) {
+.catalog-toolbar select {
+  font-size: 1rem;
+  padding-inline: 0.65rem;
+}
+
+@media (max-width: 1100px) {
   .catalog-toolbar {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1938,11 +1959,11 @@ dialog::backdrop {
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .home-eyebrow--on-dark {
-  color: #6ea0ff;
+  color: var(--brand-sky);
 }
 
 .home-head-block {
@@ -1988,7 +2009,7 @@ dialog::backdrop {
   margin-top: 1.15rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
 }
 
@@ -1997,7 +2018,7 @@ dialog::backdrop {
 }
 
 .home-inline-link--on-dark {
-  color: #6ea0ff;
+  color: var(--brand-sky);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2022,7 +2043,7 @@ dialog::backdrop {
   padding: 1.4rem;
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(145deg, #10192b 0%, #0b101b 100%);
+  background: linear-gradient(145deg, var(--field-ink-surface) 0%, var(--ink) 100%);
   color: var(--ink-on-dark);
   text-decoration: none;
   isolation: isolate;
@@ -2038,9 +2059,9 @@ dialog::backdrop {
   z-index: -1;
   background: linear-gradient(
     to top,
-    rgba(11, 16, 27, 0.94) 10%,
-    rgba(11, 16, 27, 0.72) 52%,
-    rgba(11, 16, 27, 0.22) 100%
+    rgba(18, 36, 62, 0.94) 10%,
+    rgba(18, 36, 62, 0.72) 52%,
+    rgba(18, 36, 62, 0.22) 100%
   );
 }
 
@@ -2050,8 +2071,8 @@ dialog::backdrop {
   min-height: 504px;
   padding: 2rem;
   background:
-    radial-gradient(520px 360px at 82% 18%, rgba(0, 71, 255, 0.28), transparent 68%),
-    linear-gradient(145deg, #10192b 0%, #0b101b 100%);
+    radial-gradient(520px 360px at 82% 18%, rgba(0, 173, 239, 0.28), transparent 68%),
+    linear-gradient(145deg, var(--field-ink-surface) 0%, var(--ink) 100%);
 }
 
 .home-line-card--wide {
@@ -2149,7 +2170,7 @@ dialog::backdrop {
   gap: 0.4rem;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #7eaaff;
+  color: var(--brand-sky);
 }
 
 .home-line-cta svg {
@@ -2159,7 +2180,7 @@ dialog::backdrop {
 @media (hover: hover) and (pointer: fine) {
   .home-line-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 18px 44px rgba(11, 16, 27, 0.16);
+    box-shadow: 0 18px 44px rgba(18, 36, 62, 0.16);
   }
   .home-line-card:hover .home-line-visual img {
     transform: scale(1.06);
@@ -2181,7 +2202,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   background-color: var(--bg);
-  border: 1px solid #dde4f0;
+  border: 1px solid var(--border);
   border-radius: 18px;
   overflow: hidden;
   transition:
@@ -2208,7 +2229,7 @@ dialog::backdrop {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(11, 16, 27, 0.62) 0%, rgba(11, 16, 27, 0) 58%);
+  background: linear-gradient(to top, rgba(18, 36, 62, 0.62) 0%, rgba(18, 36, 62, 0) 58%);
 }
 
 .home-pillar-icon {
@@ -2223,7 +2244,7 @@ dialog::backdrop {
   color: var(--accent-ink);
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 20px rgba(0, 71, 255, 0.36);
+  box-shadow: 0 8px 20px rgba(0, 173, 239, 0.36);
 }
 
 .home-pillar-body {
@@ -2248,7 +2269,7 @@ dialog::backdrop {
   .home-pillar-card:hover {
     transform: translateY(-3px);
     border-color: #c6d4eb;
-    box-shadow: 0 18px 42px rgba(11, 16, 27, 0.09);
+    box-shadow: 0 18px 42px rgba(18, 36, 62, 0.09);
   }
   .home-pillar-card:hover .home-pillar-photo img {
     transform: scale(1.04);
@@ -2290,7 +2311,7 @@ dialog::backdrop {
   left: 0.9rem;
   bottom: 0.9rem;
   z-index: 2;
-  background-color: rgba(11, 16, 27, 0.78);
+  background-color: rgba(18, 36, 62, 0.78);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -2340,7 +2361,7 @@ dialog::backdrop {
   pointer-events: none;
   opacity: 0.85;
   background:
-    radial-gradient(900px 420px at 78% -10%, rgba(0, 71, 255, 0.24), transparent 62%),
+    radial-gradient(900px 420px at 78% -10%, rgba(0, 173, 239, 0.24), transparent 62%),
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 64px 64px,
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 64px 64px;
   -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, #000 35%, transparent 88%);
@@ -2397,7 +2418,7 @@ dialog::backdrop {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #6ea0ff;
+  color: var(--brand-sky);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2481,7 +2502,7 @@ dialog::backdrop {
   flex-direction: column;
   padding: clamp(1.75rem, 3.2vw, 2.5rem);
   border-radius: 18px;
-  border: 1px solid #dde4f0;
+  border: 1px solid var(--border);
   background-color: var(--bg);
   color: var(--ink);
   transition: box-shadow 220ms var(--ease-out), border-color 220ms ease;
@@ -2531,11 +2552,11 @@ dialog::backdrop {
 .home-door-list svg {
   flex: none;
   margin-top: 0.2rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .home-door-card--accent .home-door-list svg {
-  color: #6ea0ff;
+  color: var(--brand-sky);
 }
 
 .home-door-actions {
@@ -2551,7 +2572,7 @@ dialog::backdrop {
 
 @media (hover: hover) and (pointer: fine) {
   .home-door-card:hover {
-    box-shadow: 0 18px 44px rgba(11, 16, 27, 0.1);
+    box-shadow: 0 18px 44px rgba(18, 36, 62, 0.1);
   }
 }
 
@@ -2620,7 +2641,7 @@ dialog::backdrop {
    KOOL IMPORTS V2 — Estética Showroom Tecnológico Limpio (referencia video)
    ========================================================================== */
 .text-accent {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .btn-rounded {
@@ -2637,14 +2658,14 @@ dialog::backdrop {
 
 @media (hover: hover) and (pointer: fine) {
   .btn-outline-light:hover {
-    background-color: #f4f7fc;
+    background-color: var(--surface);
     border-color: #b7c7df;
   }
 }
 
 /* Barra superior utilitaria + wordmark actualizado */
 .site-topbar {
-  background-color: #0b101b;
+  background-color: var(--ink);
   color: #cdd8ea;
   font-size: 0.76rem;
   font-weight: 500;
@@ -2670,15 +2691,16 @@ dialog::backdrop {
 
 .kool-logo {
   display: block;
-  width: clamp(7.5rem, 17dvw, 11.25rem);
+  width: clamp(10rem, 17dvw, 11.25rem);
   height: auto;
 }
 
-.site-menu-wordmark .kool-logo,
-.admin-sidebar-brand .kool-logo {
-  background: #fff;
-  padding: 0.3rem 0.4rem;
-  border-radius: 0.25rem;
+.site-header[data-scrolled='true'] .kool-logo {
+  width: 10rem;
+}
+
+:where(.site-menu, .admin-sidebar, .field-ink) :focus-visible {
+  outline-color: var(--brand-sky);
 }
 
 .kool-mark {
@@ -2692,6 +2714,41 @@ dialog::backdrop {
   padding: 0.6rem 1.15rem;
 }
 
+.header-quote-icon {
+  display: none;
+}
+
+@media (max-width: 26rem) {
+  .header-cta-btn {
+    padding-inline: 0.65rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .header-cta-btn {
+    position: relative;
+    min-width: 44px;
+  }
+  .header-cta-btn .cta-label-short {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .header-quote-icon {
+    display: block;
+  }
+
+  .header-cta-btn .quote-count-pill {
+    position: absolute;
+    inset: -0.35rem -0.35rem auto auto;
+    background: var(--brand-sky);
+    color: var(--brand-navy);
+  }
+}
+
 .site-header.is-wide .site-menu-mobile-only {
   display: none;
 }
@@ -2703,23 +2760,36 @@ dialog::backdrop {
 .site-header.is-wide .site-menu a {
   font-size: 0.92rem;
   font-weight: 500;
-  color: #243044;
+  color: var(--ink);
   border-radius: 8px;
   padding: 0.45rem 0.75rem;
 }
 
 .site-header.is-wide .site-menu a[aria-current='page'] {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
 }
 
 /* 1. Hero V2 con tarjeta blanca elevada y tabs */
 .hero-v2 {
-  background-color: #ffffff;
+  position: relative;
+  background-color: var(--bg);
   padding-block: clamp(2.5rem, 4.5vw, 4.25rem) clamp(3rem, 5vw, 4.5rem);
 }
 
+.hero-v2::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  inline-size: min(39%, 32rem);
+  block-size: clamp(6rem, 15vw, 14rem);
+  background: linear-gradient(120deg, var(--surface), color-mix(in oklab, var(--brand-sky) 85%, var(--brand-cyan)));
+  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
 .hero-v2-grid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: clamp(2rem, 4.5vw, 4.25rem);
@@ -2737,7 +2807,11 @@ dialog::backdrop {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
+}
+
+.hero-v2-title .text-accent {
+  color: var(--brand-blue);
 }
 
 .hero-v2-title {
@@ -2754,7 +2828,7 @@ dialog::backdrop {
   font-size: clamp(1.1rem, 1.45vw, 1.32rem);
   line-height: 1.4;
   font-weight: 500;
-  color: #2b374b;
+  color: var(--ink);
   max-width: 38ch;
 }
 
@@ -2777,7 +2851,7 @@ dialog::backdrop {
 .hero-v2-stamp {
   margin-top: 2.25rem;
   padding-top: 1.35rem;
-  border-top: 1px solid #e8eef6;
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -2807,12 +2881,9 @@ dialog::backdrop {
 
 /* Tarjeta Showcase derecha del Hero */
 .hero-showcase-card {
-  background-color: #ffffff;
-  border: 1px solid #e3eaf4;
-  border-radius: 22px;
-  box-shadow:
-    0 24px 56px rgba(11, 16, 27, 0.07),
-    0 4px 14px rgba(11, 16, 27, 0.03);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -2824,7 +2895,7 @@ dialog::backdrop {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1.5rem 0.75rem;
-  background-color: #f7f9fc;
+  background-color: var(--surface);
 }
 
 .hero-showcase-eyebrow {
@@ -2832,15 +2903,15 @@ dialog::backdrop {
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .hero-showcase-pill {
   font-size: 0.74rem;
   font-weight: 600;
-  color: #3a4a63;
+  color: var(--muted);
   background-color: #ffffff;
-  border: 1px solid #dfe7f2;
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.28rem 0.78rem;
 }
@@ -2849,7 +2920,7 @@ dialog::backdrop {
   position: relative;
   display: block;
   aspect-ratio: 16 / 10;
-  background-color: #f7f9fc;
+  background-color: var(--surface);
   overflow: hidden;
 }
 
@@ -2902,9 +2973,9 @@ dialog::backdrop {
   height: 40px;
   flex-shrink: 0;
   border-radius: 999px;
-  border: 1px solid #dfe7f2;
+  border: 1px solid var(--border);
   background-color: #ffffff;
-  color: var(--accent);
+  color: var(--accent-text);
   cursor: pointer;
   transition:
     background-color 180ms ease,
@@ -2918,7 +2989,7 @@ dialog::backdrop {
 
 @media (hover: hover) and (pointer: fine) {
   .hero-showcase-next:hover {
-    background-color: #f1f5fb;
+    background-color: var(--surface);
     border-color: var(--accent);
   }
 }
@@ -2926,7 +2997,7 @@ dialog::backdrop {
 .hero-showcase-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid #e8eef6;
+  border-top: 1px solid var(--border);
   background-color: #ffffff;
 }
 
@@ -2944,7 +3015,7 @@ dialog::backdrop {
 }
 
 .hero-showcase-tab[aria-selected='true'] {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -2955,20 +3026,20 @@ dialog::backdrop {
   right: 16%;
   bottom: 0;
   height: 2.5px;
-  background-color: var(--accent);
+  background-color: var(--brand-blue);
   border-radius: 99px 99px 0 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hero-showcase-tab:hover {
     color: var(--ink);
-    background-color: #f9fbfe;
+    background-color: var(--surface);
   }
 }
 
 /* 2. Franja horizontal de 4 atributos */
 .trust-strip {
-  border-block: 1px solid #e7edf6;
+  border-block: 1px solid var(--border);
   background-color: #ffffff;
 }
 
@@ -3008,7 +3079,7 @@ dialog::backdrop {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .v2-h2 {
@@ -3047,7 +3118,7 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #f7f9fc;
+  background-color: var(--surface);
   border: 1px solid #e6ecf5;
   border-radius: 20px;
   padding: 1.65rem 1.65rem 1.45rem;
@@ -3065,7 +3136,7 @@ dialog::backdrop {
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .v2-line-card-top h3 {
@@ -3091,7 +3162,7 @@ dialog::backdrop {
   justify-content: center;
   overflow: hidden;
   border-radius: 14px;
-  background-color: #f7f9fc;
+  background-color: var(--surface);
 }
 
 .v2-line-card-media img {
@@ -3104,14 +3175,14 @@ dialog::backdrop {
 .v2-card-link {
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .v2-line-card:hover {
     transform: translateY(-4px);
-    border-color: #cddbf0;
-    box-shadow: 0 20px 44px rgba(11, 16, 27, 0.07);
+    border-color: var(--border);
+    box-shadow: 0 20px 44px rgba(18, 36, 62, 0.07);
   }
   .v2-line-card:hover .v2-line-card-media img {
     transform: scale(1.04);
@@ -3121,7 +3192,7 @@ dialog::backdrop {
 .v2-secondary-lines {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #e8eef6;
+  border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
@@ -3146,8 +3217,8 @@ dialog::backdrop {
   height: 38px;
   flex-shrink: 0;
   border-radius: 10px;
-  background-color: #eef3fc;
-  color: var(--accent);
+  background-color: var(--field-ice);
+  color: var(--accent-text);
 }
 
 .v2-mini-line h3 {
@@ -3165,7 +3236,7 @@ dialog::backdrop {
 
 @media (hover: hover) and (pointer: fine) {
   .v2-mini-line:hover {
-    background-color: #f4f7fc;
+    background-color: var(--surface);
   }
 }
 
@@ -3183,7 +3254,7 @@ dialog::backdrop {
   overflow: hidden;
   aspect-ratio: 4 / 4.6;
   background-color: var(--field-ink);
-  box-shadow: 0 22px 50px rgba(11, 16, 27, 0.1);
+  box-shadow: 0 22px 50px rgba(18, 36, 62, 0.1);
 }
 
 .v2-origin-photo img {
@@ -3198,9 +3269,9 @@ dialog::backdrop {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(11, 16, 27, 0.84) 0%,
-    rgba(11, 16, 27, 0.24) 45%,
-    rgba(11, 16, 27, 0) 75%
+    rgba(18, 36, 62, 0.84) 0%,
+    rgba(18, 36, 62, 0.24) 45%,
+    rgba(18, 36, 62, 0) 75%
   );
 }
 
@@ -3262,7 +3333,7 @@ dialog::backdrop {
   flex-shrink: 0;
   border-radius: 999px;
   background-color: #e7efff;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-top: 0.1rem;
 }
 
@@ -3301,7 +3372,7 @@ dialog::backdrop {
 
 @media (hover: hover) and (pointer: fine) {
   .v2-underlined-link:hover {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration-color: var(--accent);
   }
 }
@@ -3342,11 +3413,11 @@ dialog::backdrop {
 
 @media (hover: hover) and (pointer: fine) {
   .v2-brand-item:hover {
-    background-color: #f4f7fc;
+    background-color: var(--surface);
     transform: translateY(-2px);
   }
   .v2-brand-item:hover strong {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
 
@@ -3363,7 +3434,7 @@ dialog::backdrop {
   align-items: center;
   padding: clamp(2rem, 4.2vw, 3.5rem);
   border-radius: 24px;
-  background-color: #f2f5fb;
+  background-color: var(--field-ice);
   border: 1px solid #e3eaf5;
 }
 
@@ -3384,7 +3455,7 @@ dialog::backdrop {
 
 .v2-cta-right {
   padding-left: clamp(1.5rem, 3vw, 2.75rem);
-  border-left: 1px solid #dce5f2;
+  border-left: 1px solid var(--border);
 }
 
 .v2-cta-right h3 {
@@ -3467,7 +3538,7 @@ dialog::backdrop {
 @media (hover: hover) and (pointer: fine) {
   .footer-light-links a:hover,
   .footer-light-action:hover {
-    color: var(--accent);
+    color: var(--accent-text);
   }
 }
 
@@ -3478,9 +3549,9 @@ dialog::backdrop {
   justify-content: space-between;
   gap: 0.85rem 1.5rem;
   padding-top: 1.35rem;
-  border-top: 1px solid #e9eff7;
+  border-top: 1px solid var(--border);
   font-size: 0.8rem;
-  color: #6b788e;
+  color: var(--muted);
 }
 
 .footer-light-meta {
@@ -3492,14 +3563,14 @@ dialog::backdrop {
 
 .footer-light-credits summary {
   cursor: pointer;
-  color: #6b788e;
+  color: var(--muted);
   font-weight: 500;
 }
 
 .footer-light-credits p {
   margin-top: 0.4rem;
   font-size: 0.78rem;
-  color: #6b788e;
+  color: var(--muted);
   max-width: 56ch;
 }
 
@@ -3517,12 +3588,12 @@ dialog::backdrop {
   width: 50px;
   height: 50px;
   border-radius: 999px;
-  background-color: #0b101b;
+  background-color: var(--ink);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 28px rgba(11, 16, 27, 0.24);
+  box-shadow: 0 12px 28px rgba(18, 36, 62, 0.24);
   transition:
     transform 180ms var(--ease-out),
     background-color 180ms ease;
@@ -3559,7 +3630,7 @@ dialog::backdrop {
     padding-left: 0;
     padding-top: 1.75rem;
     border-left: 0;
-    border-top: 1px solid #dce5f2;
+    border-top: 1px solid var(--border);
   }
 }
 
@@ -3591,7 +3662,7 @@ dialog::backdrop {
 .v2-step-card {
   display: flex;
   flex-direction: column;
-  background-color: #f7f9fc;
+  background-color: var(--surface);
   border: 1px solid #e6ecf5;
   border-radius: 18px;
   overflow: hidden;
@@ -3622,7 +3693,7 @@ dialog::backdrop {
   height: 28px;
   padding-inline: 0.65rem;
   border-radius: 999px;
-  background-color: rgba(11, 16, 27, 0.78);
+  background-color: rgba(18, 36, 62, 0.78);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: #ffffff;
@@ -3655,8 +3726,8 @@ dialog::backdrop {
 @media (hover: hover) and (pointer: fine) {
   .v2-step-card:hover {
     transform: translateY(-3px);
-    border-color: #cddbf0;
-    box-shadow: 0 18px 40px rgba(11, 16, 27, 0.07);
+    border-color: var(--border);
+    box-shadow: 0 18px 40px rgba(18, 36, 62, 0.07);
   }
 }
 
@@ -3696,7 +3767,7 @@ dialog::backdrop {
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background-color: var(--field-ink);
-  box-shadow: 0 20px 48px rgba(11, 16, 27, 0.09);
+  box-shadow: 0 20px 48px rgba(18, 36, 62, 0.09);
 }
 
 .v2-showroom-photo img {
@@ -3714,7 +3785,7 @@ dialog::backdrop {
 
 .v2-metric-card {
   background-color: #ffffff;
-  border: 1px solid #e3eaf4;
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1.4rem 1.5rem;
   display: flex;
@@ -3727,7 +3798,7 @@ dialog::backdrop {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .v2-metric-card span {

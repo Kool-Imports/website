@@ -146,7 +146,7 @@ export function SiteHeader() {
                   aria-label="KOOL IMPORTS — Ir al inicio"
                   onClick={handleLinkClick}
                 >
-                  <KoolLogo alt="" />
+                  <KoolLogo alt="" variant="white" />
                 </Link>
                 <button
                   type="button"
@@ -229,6 +229,22 @@ export function SiteHeader() {
             >
               <span className="cta-label-full">Solicitar cotización</span>
               <span className="cta-label-short">Cotizar</span>
+              <svg
+                className="header-quote-icon"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 4h8v3H8zM8 6H5v14h14V6h-3M8 11h8m-8 4h6"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               {totalReferences > 0 && (
                 <span className="quote-count-pill" aria-label={`${totalReferences} referencias en lista`}>
                   {totalReferences}
