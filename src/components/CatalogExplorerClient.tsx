@@ -249,9 +249,9 @@ export function CatalogExplorerClient({
           </button>
         </div>
       ) : viewMode === 'mosaic' ? (
-        <div className="catalog-products-grid">
+        <div className="product-mosaic">
           {filteredProducts.map((product, idx) => (
-            <ProductSpecimenCard key={product.id} product={product} tileIndex={idx} />
+            <ProductSpecimenCard key={product.id} product={product} tileIndex={idx} compact />
           ))}
         </div>
       ) : (

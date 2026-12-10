@@ -1509,6 +1509,84 @@ dialog::backdrop {
   padding: 1.25rem;
 }
 
+.specimen-card-meta,
+.specimen-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.specimen-card-meta {
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.specimen-card-title {
+  margin-top: 0.55rem;
+}
+
+.specimen-card-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.specimen-card-highlights li {
+  background-color: var(--surface);
+  padding: 0.2rem 0.55rem;
+}
+
+.specimen-card-actions {
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+}
+
+.specimen-card--compact {
+  min-width: 0;
+  gap: 0.65rem;
+  padding: clamp(0.5rem, 1vw, 0.85rem);
+  overflow-wrap: anywhere;
+}
+
+.specimen-card--compact .specimen-card-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+}
+
+.specimen-card--compact .availability-tag,
+.specimen-card--compact .specimen-card-meta .caption {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.specimen-card--compact .specimen-card-title {
+  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+}
+
+.specimen-card--compact .specimen-card-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.specimen-card--compact .specimen-card-actions .btn {
+  padding-inline: 0.4rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  white-space: normal;
+}
+
+.specimen-card--compact .specimen-card-actions .text-link {
+  align-self: center;
+  text-align: center;
+}
+
 /* Ruta de operación — Baldosas ascendentes con fotografía real y video */
 .growing-steps {
   display: grid;
@@ -1921,22 +1999,22 @@ dialog::backdrop {
   }
 }
 
-.catalog-products-grid {
+.product-mosaic {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.625rem, 1.2vw, 1.1rem);
   margin-top: 2rem;
 }
 
-@media (max-width: 1024px) {
-  .catalog-products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 48rem) {
+  .product-mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .catalog-products-grid {
-    grid-template-columns: 1fr;
+@media (min-width: 64rem) {
+  .product-mosaic {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
@@ -2695,8 +2773,12 @@ dialog::backdrop {
   height: auto;
 }
 
-.site-header[data-scrolled='true'] .kool-logo {
-  width: 10rem;
+.site-header .site-wordmark .kool-logo {
+  width: clamp(9.5rem, 16dvw, 10.5rem);
+}
+
+.site-header[data-scrolled='true'] .site-wordmark .kool-logo {
+  width: 9.5rem;
 }
 
 :where(.site-menu, .admin-sidebar, .field-ink) :focus-visible {

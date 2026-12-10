@@ -332,9 +332,9 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="dispatch-grid">
+            <div className="product-mosaic">
               {featuredProducts.map((product, idx) => (
-                <ProductSpecimenCard key={product.id} product={product} tileIndex={idx} />
+                <ProductSpecimenCard key={product.id} product={product} tileIndex={idx} compact />
               ))}
             </div>
           </div>
