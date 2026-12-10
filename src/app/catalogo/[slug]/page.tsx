@@ -60,10 +60,9 @@ export default async function ProductDetailPage(props: { params: Params }) {
             </p>
           </nav>
 
-          <div className="grid-12" style={{ rowGap: '2.5rem', alignItems: 'start' }}>
-            {/* Galería de espécimen */}
-            <div className="col-half-left">
-              <div className="specimen-tile specimen-tile--ice" style={{ aspectRatio: '4 / 3.6' }}>
+          <div className="product-detail-grid">
+            <figure className="product-detail-media">
+              <div className="specimen-tile specimen-tile--ice product-detail-image">
                 <img
                   src={product.image}
                   alt={product.name}
@@ -73,56 +72,56 @@ export default async function ProductDetailPage(props: { params: Params }) {
                   decoding="async"
                 />
               </div>
-              <p className="caption muted" style={{ marginTop: '0.75rem' }}>
+              <figcaption className="caption muted">
                 Ilustración técnica de referencia ({product.importBatchLabel}). Solicita fotografías de lote y ficha comercial actualizada con tu asesor.
-              </p>
-            </div>
+              </figcaption>
+            </figure>
 
-            {/* Datos comerciales y acciones mayoristas */}
-            <div className="col-half-right" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
+            <div className="product-detail-copy">
+              <div className="product-detail-meta">
                 <span className="availability-tag availability-tag--ok">{product.isSampleReference ? 'Referencia de muestra' : product.availability}</span>
                 <span className="caption muted tabular">
                   SKU {product.sku} · Modelo {product.model}
                 </span>
               </div>
 
-              <h1 className="section-head" style={{ maxWidth: '18ch' }}>
+              <h1 className="section-head product-detail-title">
                 {product.name}
               </h1>
 
               <p className="lead">{product.shortCommercialHook}</p>
               <p className="muted">{product.description}</p>
+            </div>
 
-              {/* Condiciones comerciales B2B */}
-              <div style={{ backgroundColor: 'var(--surface)', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ fontWeight: 700, fontSize: 'var(--step-body)' }}>
+            <aside className="product-detail-commercial" aria-label="Cotización mayorista">
+              <div className="product-detail-quote">
+                <h2 className="product-detail-price">
                   {product.showPublicPrice && product.wholesalePriceCop
                     ? `Precio mayorista referencial: $${product.wholesalePriceCop.toLocaleString('es-CO')} COP`
                     : 'Precio mayorista bajo cotización por volumen'}
-                </div>
+                </h2>
                 <p className="caption muted">{product.wholesaleConditionsNote}</p>
                 <p className="caption tabular">
                   Marca:{' '}
-                  <Link href={`/marcas/${product.brandSlug}`} style={{ color: 'var(--accent)', fontWeight: 600 }}>
+                  <Link href={`/marcas/${product.brandSlug}`} style={{ color: 'var(--accent-text)', fontWeight: 600 }}>
                     {product.brandName}
                   </Link>
                   {product.moqUnits ? ` · Lote sugerido inicial: ${product.moqUnits} uds (negociable en pedido mixto)` : ''}
                 </p>
-              </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
-                <QuickAddQuoteButton product={toPublicProduct(product)} variant="primary" size="normal" label="Agregar a cotización" />
-                {SITE_CONFIG.contact.whatsappE164 && (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ink"
-                  >
-                    Consultar por WhatsApp
-                  </a>
-                )}
+                <div className="product-detail-actions">
+                  <QuickAddQuoteButton product={toPublicProduct(product)} size="normal" label="Agregar a cotización" />
+                  {SITE_CONFIG.contact.whatsappE164 && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-ink"
+                    >
+                      Consultar por WhatsApp
+                    </a>
+                  )}
+                </div>
               </div>
 
               <div>
@@ -141,7 +140,7 @@ export default async function ProductDetailPage(props: { params: Params }) {
                   ))}
                 </ul>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
