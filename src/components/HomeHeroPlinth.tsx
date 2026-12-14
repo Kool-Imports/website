@@ -1,150 +1,86 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 
-interface ShowcaseItem {
-  id: string;
-  tabLabel: string;
-  eyebrow: string;
-  headline: string;
-  modelMeta: string;
-  image: string;
-  imageAlt: string;
-  href: string;
-}
-
-const SHOWCASE_ITEMS: ShowcaseItem[] = [
+const SHOWCASE_ITEMS = [
   {
-    id: 'monitores',
-    tabLabel: 'Monitores',
-    eyebrow: 'MONITORES FLOOP',
-    headline: 'Una nueva perspectiva.',
-    modelMeta: 'FLOOP Q27-180P · Monitores',
-    image: '/images/products/monitor-floop.jpg',
-    imageAlt: 'Monitor FLOOP 27 pulgadas QHD IPS 180Hz para gaming y productividad',
-    href: '/catalogo?categoria=monitores',
+    label: 'ESGAMING', title: 'Chasises ESGAMING', detail: 'Exclusivo de Kool Imports',
+    href: '/catalogo?marca=esgaming',
+    photos: [
+      ['chassis-zero-max', 'ESGAMING Zero Max (F8)'],
+      ['chassis-enkido', 'ESGAMING Enkido (N7)'],
+      ['chassis-lumina', 'ESGAMING Lumina (BK03)'],
+      ['chassis-edgeflow', 'ESGAMING Edgeflow (N8)'],
+    ],
   },
   {
-    id: 'mesas',
-    tabLabel: 'Mesas',
-    eyebrow: 'MESAS MOTORIZADAS',
-    headline: 'Espacios que se adaptan.',
-    modelMeta: 'Sit-Stand Pro 140 · Mobiliario',
-    image: '/images/products/desk-motorized.jpg',
-    imageAlt: 'Escritorio motorizado de altura ajustable con estructura de acero',
-    href: '/catalogo?categoria=mobiliario',
+    label: 'Mesas', title: 'Mesas gaming y de oficina', detail: 'Mesa motorizada en negro y café',
+    href: '/catalogo?categoria=mesas',
+    photos: [['mesa-motorizada-negra', 'Mesa motorizada negra']],
   },
   {
-    id: 'sillas',
-    tabLabel: 'Sillas',
-    eyebrow: 'SILLAS EJECUTIVAS',
-    headline: 'Comodidad que se nota.',
-    modelMeta: 'ErgoMesh S4 · Mobiliario',
-    image: '/images/products/chair-ergonomic.jpg',
-    imageAlt: 'Silla ergonómica ejecutiva en malla técnica con soporte lumbar',
-    href: '/catalogo?categoria=mobiliario',
+    label: 'Sillas', title: 'Sillas gaming y de oficina', detail: 'VALK NV-9499 · Nova NV-2704',
+    href: '/catalogo?categoria=sillas',
+    photos: [['silla-valk-nv9499', 'Silla gaming VALK NV-9499'], ['silla-nova-nv2704', 'Silla de oficina Nova NV-2704 negra']],
   },
 ];
 
 export function HomeHeroPlinth() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [pausedByUser, setPausedByUser] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const blockClick = useRef(false);
+  const active = SHOWCASE_ITEMS[activeIndex];
 
-  useEffect(() => {
-    if (pausedByUser) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduced.matches) return;
-
-    const timer = setInterval(() => {
-      if (document.hidden) return;
-      setActiveIndex((prev) => (prev + 1) % SHOWCASE_ITEMS.length);
-    }, 5200);
-
-    return () => clearInterval(timer);
-  }, [pausedByUser]);
-
-  const active = SHOWCASE_ITEMS[activeIndex] || SHOWCASE_ITEMS[0];
-
-  const handleNext = () => {
-    setPausedByUser(true);
-    setActiveIndex((prev) => (prev + 1) % SHOWCASE_ITEMS.length);
-  };
+  function move(offset: number) {
+    setActiveIndex((index) => (index + offset + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length);
+  }
 
   return (
-    <div
-      className="hero-card-col"
-      data-load-fade=""
-      style={{ ['--load-delay' as string]: '220ms' }}
-    >
+    <div className="hero-card-col">
       <div className="hero-showcase-card">
-        <div className="hero-showcase-top">
-          <span className="hero-showcase-eyebrow">{active.eyebrow}</span>
-          <span className="hero-showcase-pill">Nuestro portafolio</span>
-        </div>
-
-        <Link href={active.href} className="hero-showcase-stage" aria-label={`Explorar ${active.tabLabel}`}>
-          {SHOWCASE_ITEMS.map((item, idx) => (
-            <img
-              key={item.id}
-              src={item.image}
-              alt={item.imageAlt}
-              width={720}
-              height={480}
-              fetchPriority={idx === 0 ? 'high' : 'low'}
-              loading={idx === 0 ? undefined : 'lazy'}
-              decoding="async"
-              className={`hero-showcase-img ${idx === activeIndex ? 'is-active' : ''}`}
-            />
-          ))}
-        </Link>
-
-        <div className="hero-showcase-info">
-          <div>
-            <h2 className="hero-showcase-headline">{active.headline}</h2>
-            <p className="hero-showcase-meta">{active.modelMeta}</p>
+        <Link href={active.href} className="hero-showcase-stage hero-showcase-gallery"
+          aria-label={`Explorar ${active.label}`}
+          onClick={(event) => {
+            if (blockClick.current) event.preventDefault();
+            blockClick.current = false;
+          }}
+          onTouchStart={(event) => {
+            blockClick.current = false;
+            touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+          }}
+          onTouchEnd={(event) => {
+            if (!touchStart.current) return;
+            const end = event.changedTouches[0];
+            const delta = end.clientX - touchStart.current.x;
+            if (Math.abs(delta) > 45 && Math.abs(delta) > Math.abs(end.clientY - touchStart.current.y)) {
+              blockClick.current = true;
+              move(delta < 0 ? 1 : -1);
+            }
+            touchStart.current = null;
+          }}
+        >
+          <div key={active.label} className="hero-showcase-photos catalog-fade" data-count={active.photos.length}>
+            {active.photos.map(([image, label]) => (
+              <img key={image} src={`/images/products/${image}.webp`} alt={label}
+                width={300} height={230} decoding="async" fetchPriority={activeIndex === 0 ? 'high' : 'auto'} />
+            ))}
           </div>
-          <button
-            type="button"
-            className="hero-showcase-next"
-            onClick={handleNext}
-            aria-label="Ver siguiente línea destacada"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M6 3.5 10.5 8 6 12.5"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+        </Link>
+        <div className="hero-showcase-info">
+          <div aria-live="polite">
+            <h2 className="hero-showcase-headline">{active.title}</h2>
+            <p className="hero-showcase-meta">{active.detail}</p>
+          </div>
+          <button type="button" className="hero-showcase-next" onClick={() => move(1)} aria-label="Ver siguiente línea destacada">
+            <span aria-hidden="true">→</span>
           </button>
         </div>
-
-        <div
-          className="hero-showcase-tabs"
-          role="tablist"
-          aria-label="Líneas destacadas en vitrina"
-        >
-          {SHOWCASE_ITEMS.map((item, idx) => {
-            const isSelected = idx === activeIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                className="hero-showcase-tab"
-                onClick={() => {
-                  setPausedByUser(true);
-                  setActiveIndex(idx);
-                }}
-              >
-                {item.tabLabel}
-              </button>
-            );
-          })}
+        <div className="hero-showcase-tabs" role="group" aria-label="Líneas destacadas">
+          {SHOWCASE_ITEMS.map((item, index) => (
+            <button key={item.label} className="hero-showcase-tab" type="button"
+              aria-pressed={index === activeIndex} onClick={() => setActiveIndex(index)}>{item.label}</button>
+          ))}
         </div>
       </div>
     </div>

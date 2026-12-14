@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth';
 import { deleteProductFromStore, updateProductInStore } from '@/lib/storage';
-import { BRANDS } from '@/data/brands';
+import { getCatalogBrands } from '@/data/portfolio';
 import { CATEGORIES } from '@/data/categories';
 import type { ProductEntity } from '@/types/catalog';
 
@@ -21,7 +21,7 @@ export async function PATCH(request: Request, context: Context) {
     const patch: Partial<ProductEntity> = { ...body };
 
     if (patch.brandSlug) {
-      const brand = BRANDS.find((b) => b.slug === patch.brandSlug);
+      const brand = getCatalogBrands([]).find((b) => b.slug === patch.brandSlug);
       if (brand) patch.brandName = brand.name;
     }
     if (patch.categorySlug) {

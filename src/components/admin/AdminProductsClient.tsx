@@ -13,7 +13,7 @@ import type {
 
 interface AdminProductsClientProps {
   initialProducts: ProductEntity[];
-  brands: BrandEntity[];
+  brands: Pick<BrandEntity, 'slug' | 'name'>[];
   categories: CategoryEntity[];
   openCreateOnLoad?: boolean;
 }
@@ -48,7 +48,7 @@ interface ProductFormState {
   isNewImport: boolean;
 }
 
-function createEmptyForm(brands: BrandEntity[], categories: CategoryEntity[]): ProductFormState {
+function createEmptyForm(brands: AdminProductsClientProps['brands'], categories: CategoryEntity[]): ProductFormState {
   const firstCat = categories[0];
   return {
     name: '',

@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getAdminSession } from '@/lib/auth';
 import { readProducts, readQuotes } from '@/lib/storage';
-import { getPublishedBrands } from '@/data/brands';
+import { getCatalogBrands } from '@/data/portfolio';
 import { getPublishedCategories } from '@/data/categories';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { AdminProductsClient } from '@/components/admin/AdminProductsClient';
@@ -28,7 +28,7 @@ export default async function AdminProductsPage(props: { searchParams: SearchPar
     >
       <AdminProductsClient
         initialProducts={products}
-        brands={getPublishedBrands()}
+        brands={getCatalogBrands(products)}
         categories={getPublishedCategories()}
         openCreateOnLoad={searchParams.nuevo === '1'}
       />

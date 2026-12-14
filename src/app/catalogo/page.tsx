@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getPublishedCategories } from '@/data/categories';
-import { getPublishedBrands } from '@/data/brands';
+import { getCatalogBrands } from '@/data/portfolio';
 import { readProducts } from '@/lib/storage';
 import { toPublicProduct } from '@/lib/public-product';
 import { CatalogExplorerClient } from '@/components/CatalogExplorerClient';
@@ -23,7 +23,6 @@ export default async function CatalogoPage(props: { searchParams: SearchParams }
   const searchParams = await props.searchParams;
   const products = await readProducts();
   const categories = getPublishedCategories();
-  const brands = getPublishedBrands();
 
   return (
     <section className="section-band field-white" style={{ paddingTop: 'clamp(2.5rem, 5vw, 4rem)' }}>
@@ -43,7 +42,7 @@ export default async function CatalogoPage(props: { searchParams: SearchParams }
         <CatalogExplorerClient
           products={products.map(toPublicProduct)}
           categories={categories}
-          brands={brands}
+          brands={getCatalogBrands(products)}
           initialCategory={searchParams.categoria || ''}
           initialBrand={searchParams.marca || ''}
           initialOnlyNew={searchParams.nuevos === '1'}

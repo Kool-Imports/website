@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SITE_CONFIG } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Nosotros | Importación Directa desde Cartagena para toda Colombia',
@@ -8,96 +7,52 @@ export const metadata: Metadata = {
     'Conoce el modelo B2B de KOOL IMPORTS: viajamos a ferias y fábricas internacionales, curamos referencias con potencial comercial e importamos directo a Cartagena.',
 };
 
+const BENEFITS = [
+  ['Atraer más clientes', 'Productos funcionales, estéticos y accesibles que llamarán la atención de los usuarios y mejorarán el valor percibido de sus compras.'],
+  ['Mejorar utilidades', 'Rentabilidades muy superiores a las que se obtienen actualmente en el mercado y con artículos que sí valen la pena tener.'],
+  ['Portafolio diferente', 'Diferenciarse de la competencia renovando el portafolio de productos con mercancía innovadora para no vender lo mismo que todos.'],
+  ['Expandir el negocio', 'Más líneas de negocio para ampliar las oportunidades de venta a otros nichos de clientes que actualmente no se tienen.'],
+];
+
 export default function NosotrosPage() {
   return (
     <>
-      <section className="section-band field-white" style={{ paddingTop: 'clamp(2.5rem, 5vw, 4rem)' }}>
-        <div className="wrap grid-12" style={{ alignItems: 'end', rowGap: '1.5rem' }}>
-          <div className="col-half-left">
-            <h1 className="display-title">Viajamos y seleccionamos</h1>
-          </div>
-          <div className="col-half-right">
-            <p className="lead">
-              {SITE_CONFIG.conceptStatement}
-            </p>
-            <p className="muted" style={{ marginTop: '0.85rem' }}>
-              KOOL IMPORTS es una empresa colombiana con base operativa en Cartagena dedicada a la
-              importación directa, comercialización mayorista y distribución nacional de tecnología,
-              componentes, mobiliario y gadgets innovadores.
+      <section className="v2-section company-intro">
+        <div className="wrap company-split">
+          <div className="company-copy">
+            <h1 className="v2-h2">Oportunidad de negocio <span className="text-accent">para todos</span></h1>
+            <p className="lead muted">
+              En KOOL IMPORTS viajamos para conocer fabricantes, probar productos y negociar directamente en origen. Desde Cartagena distribuimos tecnología, componentes, mobiliario y gadgets a tiendas y distribuidores de toda Colombia. Cada mes incorporamos nuevas referencias para que tu negocio pueda ofrecer algo diferente y vender con mejores márgenes.
             </p>
           </div>
-        </div>
-
-        <div className="wrap" style={{ marginTop: '3rem' }} data-shutter="">
-          <img
-            src="/assets/container-ship-loading-port-as-seen-from.jpg"
-            alt="Operación portuaria de contenedores en Cartagena, Colombia"
-            width={1920}
-            height={1272}
-            fetchPriority="high"
-            decoding="async"
-            style={{ width: '100%', aspectRatio: '21 / 9', objectFit: 'cover' }}
-          />
+          <img src="/assets/shipping-cranes-of-cartagena-a.jpg" alt="Grúas y contenedores en el puerto de Cartagena"
+            width={1920} height={1280} fetchPriority="high" />
         </div>
       </section>
 
-      <section className="section-band field-ink" aria-labelledby="essence-heading">
-        <div className="wrap grid-12" style={{ rowGap: '2rem' }}>
-          <div className="col-5">
-            <h2 id="essence-heading" className="section-head">
-              Criterio antes que volumen ciego
-            </h2>
-          </div>
-          <div className="col-7" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <p className="statement">
-              No buscamos importar mercancía indiscriminadamente. Cada referencia pasa por un
-              filtro comercial real antes de subir a contenedor.
-            </p>
-            <p className="muted">
-              Evaluamos diseño industrial, funcionalidad verificable, competitividad de precio en el
-              mercado colombiano, originalidad y capacidad de diferenciación para nuestros clientes.
-              Nuestro propósito no es únicamente despachar cajas, sino acercar productos que los
-              comerciantes colombianos realmente puedan vender con rentabilidad y respaldo.
-            </p>
+      <section className="v2-section company-benefits" aria-labelledby="essence-heading">
+        <div className="wrap">
+          <h2 id="essence-heading" className="v2-h2">Los dolores del comerciante, <span>resueltos</span></h2>
+          <div className="company-benefits-grid">
+            {BENEFITS.map(([title, description]) => (
+              <article key={title}><h3>{title}</h3><p>{description}</p></article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section-band field-surface" aria-labelledby="model-heading">
-        <div className="wrap grid-12" style={{ rowGap: '2rem', alignItems: 'center' }}>
-          <div className="col-5">
-            <img
-              src="/assets/shipping-cranes-of-cartagena-a.jpg"
-              alt="Grúas pórtico y zona de carga marítima en puerto de Cartagena"
-              width={1920}
-              height={1280}
-              loading="lazy"
-              decoding="async"
-              style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }}
-            />
-          </div>
-
-          <div className="col-7" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-            <h2 id="model-heading" className="section-head">
-              Modelo B2B escalable
-            </h2>
-            <p>
-              Operamos en Cartagena con proyección de abastecimiento a toda Colombia: importación
-              directa, comercialización mayorista, desarrollo de marcas propias, negociación por
-              volumen, showroom comercial y renovación continua de referencias.
-            </p>
-            <p className="muted">
-              Esta plataforma está diseñada para crecer junto con nuestros distribuidores hacia un
-              ecosistema digital B2B con precios personalizados, inventario en tiempo real y gestión
-              ágil de pedidos recurrentes.
-            </p>
-            <div style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
-              <Link href="/catalogo" className="btn btn-primary">
-                Explorar catálogo actual
-              </Link>
-              <Link href="/distribuidores" className="btn btn-ink">
-                Abrir cuenta comercial
-              </Link>
+      <section className="v2-section v2-section--tinted" aria-labelledby="model-heading">
+        <div className="wrap company-split company-model">
+          <img src="/assets/loading-palletized-cargo-inside-a-shipping-container.jpg"
+            alt="Operación logística con carga paletizada en un contenedor"
+            width={1920} height={2561} loading="lazy" decoding="async" />
+          <div className="company-copy">
+            <h2 id="model-heading" className="v2-h2">Modelo B2B escalable</h2>
+            <p>Importación directa, comercialización mayorista, exclusividad con marcas del exterior, desarrollo de productos propios, negociación por volumen, showroom comercial y renovación continua de referencias.</p>
+            <p className="muted">Esta plataforma está diseñada para crecer junto con nuestros distribuidores y comerciantes hacia un ecosistema digital B2B con precios personalizados, inventario en tiempo real y gestión ágil de pedidos recurrentes.</p>
+            <div className="company-actions">
+              <Link href="/catalogo" className="btn btn-primary btn-rounded">Explorar catálogo actual</Link>
+              <Link href="/distribuidores#cuenta-comercial" className="btn btn-outline-light btn-rounded">Abrir cuenta comercial</Link>
             </div>
           </div>
         </div>

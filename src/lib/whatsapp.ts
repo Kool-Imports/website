@@ -5,10 +5,11 @@ import type { ProductEntity, QuoteItem, WholesaleLeadPayload } from '@/types/cat
  * Construye el enlace de WhatsApp para una ficha individual conservando
  * nombre comercial, referencia/SKU y enlace del producto (Sección 18).
  */
-export function buildProductWhatsAppUrl(product: ProductEntity, customOrigin?: string): string {
+export function buildProductWhatsAppUrl(product: ProductEntity, customOrigin?: string, quantity?: number): string {
   const origin = customOrigin || SITE_CONFIG.url;
   const productUrl = `${origin}/catalogo/${product.slug}`;
-  const message = `Hola, estoy interesado en comercializar el producto ${product.name}, referencia ${product.sku}. Me gustaría conocer las condiciones mayoristas. Enlace: ${productUrl}`;
+  const amount = quantity ? ` Cantidad para cotizar: ${quantity} unidades.` : '';
+  const message = `Hola, estoy interesado en comercializar el producto ${product.name}, referencia ${product.sku}.${amount} Me gustaría conocer las condiciones mayoristas. Enlace: ${productUrl}`;
   return `https://wa.me/${SITE_CONFIG.contact.whatsappE164}?text=${encodeURIComponent(message)}`;
 }
 

@@ -1,4 +1,4 @@
-import type { CategoryEntity } from '@/types/catalog';
+import type { CategoryEntity, ProductEntity } from '@/types/catalog';
 
 export const CATEGORIES: CategoryEntity[] = [
   {
@@ -43,6 +43,32 @@ export const CATEGORIES: CategoryEntity[] = [
       'Importación directa de sillas ejecutivas, sillas gamer y mesas con altura ajustable para distribuidores de mobiliario y tecnología.',
     subcategories: ['Mesas motorizadas', 'Mesas con altura ajustable', 'Sillas ejecutivas', 'Sillas gamer', 'Escritorios para setup'],
     heroSpecimenImage: '/images/specimens/desk-motorized.svg',
+    tileTone: 'ice',
+    published: true,
+  },
+  {
+    id: 'cat-mesas',
+    slug: 'mesas',
+    name: 'Mesas gaming y de oficina',
+    shortName: 'Mesas',
+    summary: 'Escritorios gaming, mesas de oficina y modelos motorizados de altura ajustable.',
+    seoTitle: 'Mesas gaming y de oficina al por mayor',
+    seoDescription: 'Mesas gaming, de oficina y motorizadas para compradores mayoristas.',
+    subcategories: ['Mesas motorizadas', 'Mesas gaming', 'Mesas de oficina'],
+    heroSpecimenImage: '/images/specimens/desk-motorized.svg',
+    tileTone: 'surface',
+    published: true,
+  },
+  {
+    id: 'cat-sillas',
+    slug: 'sillas',
+    name: 'Sillas gaming y de oficina',
+    shortName: 'Sillas',
+    summary: 'Sillas gaming, ejecutivas y de oficina para renovar el portafolio de mobiliario.',
+    seoTitle: 'Sillas gaming y de oficina al por mayor',
+    seoDescription: 'Sillas gaming y de oficina para compradores mayoristas.',
+    subcategories: ['Sillas gaming', 'Sillas de oficina', 'Sillas ejecutivas'],
+    heroSpecimenImage: '/images/specimens/chair-ergonomic.svg',
     tileTone: 'ice',
     published: true,
   },
@@ -115,4 +141,17 @@ export function getPublishedCategories(): CategoryEntity[] {
 
 export function getCategoryBySlug(slug: string): CategoryEntity | undefined {
   return CATEGORIES.find((cat) => cat.published && cat.slug === slug);
+}
+
+export function catalogCategorySlugs(product: ProductEntity) {
+  switch (product.categorySlug) {
+    case 'mobiliario':
+      if (/^(mesas?|escritorios?)/i.test(product.subcategory)) return ['mobiliario', 'mesas'];
+      if (/^sillas?/i.test(product.subcategory)) return ['mobiliario', 'sillas'];
+      break;
+    case 'mesas':
+    case 'sillas':
+      return [product.categorySlug, 'mobiliario'];
+  }
+  return [product.categorySlug];
 }

@@ -1,22 +1,27 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import Link from 'next/link';
-import type { AvailabilityStatus, BrandEntity, CategoryEntity, ProductEntity } from '@/types/catalog';
+import { useMemo, useRef, useState } from 'react';
+import { CatalogQuickTable } from '@/components/CatalogQuickTable';
+import { catalogCategorySlugs } from '@/data/categories';
+import { matchesCatalogBrand } from '@/data/portfolio';
+import { PRICE_NOTE, formatPrice, publicPrice } from '@/lib/catalog-price';
+import type { AvailabilityStatus, CategoryEntity, ProductEntity } from '@/types/catalog';
 import { ProductSpecimenCard } from '@/components/ProductSpecimenCard';
-import { QuickAddQuoteButton } from '@/components/QuickAddQuoteButton';
+
 
 interface CatalogExplorerClientProps {
   products: ProductEntity[];
   categories: CategoryEntity[];
-  brands: BrandEntity[];
+  brands: { slug: string; name: string }[];
   initialCategory?: string;
   initialBrand?: string;
   initialOnlyNew?: boolean;
+  showLines?: boolean;
 }
 
 const AVAILABILITY_OPTIONS: AvailabilityStatus[] = [
   'Disponible',
+  'Agotado',
   'Nuevo ingreso',
   'Próximamente',
   'Consultar disponibilidad',
@@ -29,8 +34,10 @@ export function CatalogExplorerClient({
   initialCategory = '',
   initialBrand = '',
   initialOnlyNew = false,
+  showLines = false,
 }: CatalogExplorerClientProps) {
   const [query, setQuery] = useState('');
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrand, setSelectedBrand] = useState(initialBrand);
   const [selectedAvailability, setSelectedAvailability] = useState('');
@@ -38,12 +45,29 @@ export function CatalogExplorerClient({
   const [sortBy, setSortBy] = useState<'featured' | 'newest' | 'name' | 'brand'>('featured');
   const [viewMode, setViewMode] = useState<'mosaic' | 'table'>('mosaic');
 
+  const selectedLine = categories.find((category) => category.slug === selectedCategory);
+  const linePrices = useMemo(() => {
+    const ranges = new Map<string, { min: number; max: number }>();
+    for (const product of products) {
+      const price = publicPrice(product);
+      if (price === undefined) continue;
+      for (const slug of catalogCategorySlugs(product)) {
+        const range = ranges.get(slug);
+        ranges.set(slug, {
+          min: Math.min(range?.min ?? price, price),
+          max: Math.max(range?.max ?? price, price),
+        });
+      }
+    }
+    return ranges;
+  }, [products]);
+
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
 
     const list = products.filter((p) => {
-      if (selectedCategory && p.categorySlug !== selectedCategory) return false;
-      if (selectedBrand && p.brandSlug !== selectedBrand) return false;
+      if (selectedCategory && !catalogCategorySlugs(p).includes(selectedCategory)) return false;
+      if (selectedBrand && !matchesCatalogBrand(p, selectedBrand)) return false;
       if (selectedAvailability && p.availability !== selectedAvailability) return false;
       if (onlyNew && !p.isNewImport) return false;
 
@@ -68,7 +92,7 @@ export function CatalogExplorerClient({
       if (sortBy === 'name') return a.name.localeCompare(b.name, 'es');
       if (sortBy === 'brand') return a.brandName.localeCompare(b.brandName, 'es');
       if (sortBy === 'newest') return Number(b.isNewImport) - Number(a.isNewImport);
-      return Number(b.isFeatured) - Number(a.isFeatured);
+      return Number(b.isFeatured) - Number(a.isFeatured) || Number(a.isSampleReference) - Number(b.isSampleReference);
     });
   }, [products, query, selectedCategory, selectedBrand, selectedAvailability, onlyNew, sortBy]);
 
@@ -83,16 +107,53 @@ export function CatalogExplorerClient({
 
   return (
     <div>
+      {showLines && (
+        <div className="catalog-lines" role="group" aria-label="Líneas comerciales">
+          {categories.filter((category) => !category.isExpansionLine).map((category) => {
+            const range = linePrices.get(category.slug);
+            const photo = products.find((product) => catalogCategorySlugs(product).includes(category.slug) &&
+              !product.isSampleReference && product.image && !product.image.startsWith('/images/specimens/'));
+            return (
+              <button key={category.id} type="button" className="catalog-line"
+                aria-pressed={selectedCategory === category.slug}
+                aria-controls="catalog-results"
+                onClick={() => {
+                  setSelectedCategory(category.slug);
+                  setQuery('');
+                  requestAnimationFrame(() => {
+                    resultsHeading.current?.focus({ preventScroll: true });
+                    resultsHeading.current?.scrollIntoView({ block: 'start' });
+                  });
+                }}>
+                <img src={photo?.image || category.heroSpecimenImage} alt="" width={112} height={72} loading="lazy" />
+                <strong>{category.shortName}</strong>
+                <span>{category.summary}</span>
+                <span className="catalog-line-price">
+                  {range ? (
+                    <>
+                      {range.min === range.max ? formatPrice(range.min) : `Desde ${formatPrice(range.min)} hasta ${formatPrice(range.max)}`}
+                      <small>Por unidad · Antes de IVA</small>
+                    </>
+                  ) : 'Consultar precios'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div id="catalog-results" className={showLines ? 'home-catalog-results' : undefined}>
+        <h2 ref={resultsHeading} tabIndex={-1} className="section-head catalog-results-heading">{selectedLine?.name || 'Todas las referencias'}</h2>
       {/* Barra de búsqueda por nombre/SKU y filtros B2B */}
       <div className="catalog-toolbar" role="search" aria-label="Filtrar catálogo mayorista">
         <div className="form-field">
-          <label htmlFor="cat-search">Buscar producto, modelo o SKU</label>
+          <label htmlFor="cat-search">Buscar por producto, modelo, marca o SKU</label>
           <input
             id="cat-search"
             type="search"
             className="form-control"
             style={{ backgroundColor: 'var(--bg)' }}
-            placeholder="Ej. QHD, KOL-MON, teclado, Divoom, motorizado…"
+            placeholder="Ej. ESGAMING, KOL-PC o teclado"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -127,7 +188,7 @@ export function CatalogExplorerClient({
           >
             <option value="">Todas las marcas</option>
             {brands.map((brand) => (
-              <option key={brand.id} value={brand.slug}>
+              <option key={brand.slug} value={brand.slug}>
                 {brand.name}
               </option>
             ))}
@@ -165,7 +226,7 @@ export function CatalogExplorerClient({
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
-          <p className="caption tabular" style={{ fontWeight: 600 }}>
+          <p aria-live="polite" className="caption tabular" style={{ fontWeight: 600 }}>
             {filteredProducts.length} {filteredProducts.length === 1 ? 'referencia encontrada' : 'referencias encontradas'}
           </p>
 
@@ -231,6 +292,8 @@ export function CatalogExplorerClient({
         </div>
       </div>
 
+      <p className="caption muted catalog-price-note">{PRICE_NOTE}</p>
+
       {/* Resultados */}
       {filteredProducts.length === 0 ? (
         <div style={{ marginTop: '2rem', padding: '3rem 2rem', backgroundColor: 'var(--surface)' }}>
@@ -251,75 +314,13 @@ export function CatalogExplorerClient({
       ) : viewMode === 'mosaic' ? (
         <div className="product-mosaic">
           {filteredProducts.map((product, idx) => (
-            <ProductSpecimenCard key={product.id} product={product} tileIndex={idx} compact />
+            <ProductSpecimenCard key={product.id} product={product} tileIndex={idx} compact commercial />
           ))}
         </div>
       ) : (
-        <div
-          tabIndex={0}
-          role="region"
-          aria-labelledby="b2b-quick-table-caption"
-          className="table-wrapper"
-          style={{ marginTop: '2rem' }}
-        >
-          <table
-            className="specs-table"
-            data-labeled="true"
-            style={{
-              ['--label-2' as string]: '"Marca y SKU"',
-              ['--label-3' as string]: '"Estado y acción"',
-            }}
-          >
-            <caption id="b2b-quick-table-caption">
-              Vista rápida mayorista — revisa múltiples referencias, SKUs y suma lotes sin abrir cada ficha
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Producto y resumen técnico</th>
-                <th scope="col">Marca · SKU · Categoría</th>
-                <th scope="col">Disponibilidad y cotización</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredProducts.map((product) => (
-                <tr key={product.id}>
-                  <th scope="row">
-                    <Link
-                      href={`/catalogo/${product.slug}`}
-                      style={{ color: 'var(--ink)', textDecoration: 'none', fontWeight: 700 }}
-                    >
-                      {product.name}
-                    </Link>
-                    <div className="caption muted" style={{ fontWeight: 400, marginTop: '0.25rem' }}>
-                      {product.quickHighlights.slice(0, 2).join(' · ')}
-                    </div>
-                  </th>
-                  <td className="tabular">
-                    <strong>{product.brandName}</strong> · {product.sku}
-                    <div className="caption muted">{product.categoryName}</div>
-                  </td>
-                  <td>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '0.6rem',
-                      }}
-                    >
-                      <span className="caption" style={{ fontWeight: 600 }}>
-                        {product.isSampleReference ? 'Referencia de muestra' : product.availability}
-                      </span>
-                      <QuickAddQuoteButton product={product} variant="primary" size="small" />
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <CatalogQuickTable products={filteredProducts} />
       )}
+      </div>
     </div>
   );
 }

@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { SITE_CONFIG } from '@/config/site';
+import { LEGAL_POLICIES, SITE_CONFIG } from '@/config/site';
 import { useQuote } from '@/context/QuoteContext';
 import { buildGeneralAdvisorWhatsAppUrl } from '@/lib/whatsapp';
 import { KoolLogo } from '@/components/KoolBrand';
 
 export function SiteFooter() {
   const { openDrawer } = useQuote();
+  const publishedPolicies = LEGAL_POLICIES.flatMap(({ label, href }) => href ? [{ label, href }] : []);
 
   return (
     <>
@@ -44,13 +45,14 @@ export function SiteFooter() {
             </div>
 
             <div className="footer-light-col">
-              <h3 className="footer-light-title">Conversamos</h3>
+              <h3 className="footer-light-title">Contacto comercial</h3>
               <ul className="footer-light-links">
                 <li>
                   <a href={`mailto:${SITE_CONFIG.contact.salesEmail}`}>
                     {SITE_CONFIG.contact.salesEmail}
                   </a>
                 </li>
+                <li><Link href="/contacto">Hablar con un asesor</Link></li>
                 <li className="footer-light-static">Cartagena, Bolívar · Colombia</li>
                 <li style={{ marginTop: '0.35rem' }}>
                   <button
@@ -63,6 +65,14 @@ export function SiteFooter() {
                 </li>
               </ul>
             </div>
+            {publishedPolicies.length > 0 && (
+              <div className="footer-light-col footer-legal">
+                <h3 className="footer-light-title">Políticas</h3>
+                <ul className="footer-light-links">
+                  {publishedPolicies.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
+                </ul>
+              </div>
+            )}
           </div>
 
           <div className="footer-light-bottom">
@@ -85,6 +95,8 @@ export function SiteFooter() {
                   </a>{' '}
                   por Øyvind Holmstad (CC BY-SA 4.0) vía Wikimedia Commons.
                 </p>
+                <p><a href="https://commons.wikimedia.org/wiki/File:Container_ship_loading_port,_as_seen_from_La_Popa,_Cartagena,_Colombia_(24981320915).jpg">Puerto de Cartagena desde La Popa</a> por Joe Ross (CC BY-SA 2.0).</p>
+                <p><a href="https://commons.wikimedia.org/wiki/File:Loading_palletized_cargo_inside_a_shipping_container.jpg">Carga paletizada</a> por Goterrestrial (CC BY 4.0).</p>
               </details>
             </div>
           </div>

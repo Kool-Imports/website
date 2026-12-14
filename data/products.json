@@ -588,5 +588,850 @@
     "moqUnits": 12,
     "wholesaleConditionsNote": "Disponible para separación anticipada de inventario antes de nacionalización.",
     "isSampleReference": true
+  },
+  {
+    "id": "prod-kol-pc-cha-001",
+    "slug": "kol-pc-cha-001",
+    "sku": "KOL-PC-CHA-001",
+    "name": "Chasis ESGAMING Zero Max (F8)",
+    "model": "F8",
+    "brandSlug": "esgaming",
+    "brandName": "ESGAMING",
+    "categorySlug": "componentes-computadores",
+    "categoryName": "Componentes de computadores",
+    "subcategory": "Chasises y gabinetes",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Chasis ESGAMING Zero Max (F8)",
+    "quickHighlights": [
+      "Formato: Mid Tower ATX / Color: Negro",
+      "Compatibilidad: ATX / Micro-ATX / Mini-ITX",
+      "Diseño: Doble cámara + vidrio templado"
+    ],
+    "specs": [
+      {
+        "label": "Formato",
+        "value": "Mid Tower ATX / Color: Negro"
+      },
+      {
+        "label": "Compatibilidad",
+        "value": "ATX / Micro-ATX / Mini-ITX"
+      },
+      {
+        "label": "Diseño",
+        "value": "Doble cámara + vidrio templado"
+      },
+      {
+        "label": "Refrigeración",
+        "value": "7× ventiladores ARGB de 120 mm incluidos"
+      },
+      {
+        "label": "Controlador",
+        "value": "Hub ARGB/PWM incluido"
+      },
+      {
+        "label": "Soporte de ventiladores",
+        "value": "Hasta 10× 120 mm"
+      },
+      {
+        "label": "Refrigeración líquida",
+        "value": "Radiador de hasta 360 mm"
+      },
+      {
+        "label": "GPU máxima",
+        "value": "Hasta 415 mm"
+      },
+      {
+        "label": "Disipador CPU",
+        "value": "Hasta 160 mm"
+      },
+      {
+        "label": "Almacenamiento",
+        "value": "2× HDD 3.5\" + 1× SSD 2.5\""
+      },
+      {
+        "label": "Conexiones",
+        "value": "USB 3.0 + USB Type-C + USB 2.0 + Audio HD"
+      },
+      {
+        "label": "Fuente de poder",
+        "value": "No incluida"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/chassis-zero-max.webp",
+    "gallery": [
+      "/images/products/chassis-zero-max.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-pc-cha-002",
+    "slug": "kol-pc-cha-002",
+    "sku": "KOL-PC-CHA-002",
+    "name": "Chasis ESGAMING Enkido (N7)",
+    "model": "N7",
+    "brandSlug": "esgaming",
+    "brandName": "ESGAMING",
+    "categorySlug": "componentes-computadores",
+    "categoryName": "Componentes de computadores",
+    "subcategory": "Chasises y gabinetes",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Chasis ESGAMING Enkido (N7)",
+    "quickHighlights": [
+      "Formato: Mid Tower ATX / Color: Negro",
+      "Compatibilidad: ATX / Micro-ATX / Mini-ITX / BTF ATX-MATX",
+      "Diseño: Panorámico 270° + vidrio templado"
+    ],
+    "specs": [
+      {
+        "label": "Formato",
+        "value": "Mid Tower ATX / Color: Negro"
+      },
+      {
+        "label": "Compatibilidad",
+        "value": "ATX / Micro-ATX / Mini-ITX / BTF ATX-MATX"
+      },
+      {
+        "label": "Diseño",
+        "value": "Panorámico 270° + vidrio templado"
+      },
+      {
+        "label": "Refrigeración",
+        "value": "7× ventiladores ARGB PWM incluidos (6×120 mm + 1×140 mm)"
+      },
+      {
+        "label": "Soporte de ventiladores",
+        "value": "Hasta 10 ventiladores"
+      },
+      {
+        "label": "Refrigeración líquida",
+        "value": "Radiadores de hasta 360 mm superior y lateral"
+      },
+      {
+        "label": "GPU máxima",
+        "value": "Hasta 430 mm"
+      },
+      {
+        "label": "Disipador CPU",
+        "value": "Hasta 172 mm"
+      },
+      {
+        "label": "Almacenamiento",
+        "value": "2× HDD 3.5\" + 3× SSD 2.5\""
+      },
+      {
+        "label": "Conexiones",
+        "value": "2× USB 3.0 + 1× USB Type-C 10 Gbps + Audio/Mic 3.5 mm"
+      },
+      {
+        "label": "Ranuras de expansión",
+        "value": "7 PCI"
+      },
+      {
+        "label": "Fuente de poder",
+        "value": "ATX / No incluida"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/chassis-enkido.webp",
+    "gallery": [
+      "/images/products/chassis-enkido.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-pc-cha-003",
+    "slug": "kol-pc-cha-003",
+    "sku": "KOL-PC-CHA-003",
+    "name": "Chasis ESGAMING Lumina (BK03)",
+    "model": "BK03",
+    "brandSlug": "esgaming",
+    "brandName": "ESGAMING",
+    "categorySlug": "componentes-computadores",
+    "categoryName": "Componentes de computadores",
+    "subcategory": "Chasises y gabinetes",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Chasis ESGAMING Lumina (BK03)",
+    "quickHighlights": [
+      "Formato: Mid Tower ATX",
+      "Compatibilidad: ATX / Micro-ATX / Mini-ITX / BTF",
+      "Diseño: Panorámico 270° con vidrio templado de 4 mm"
+    ],
+    "specs": [
+      {
+        "label": "Formato",
+        "value": "Mid Tower ATX"
+      },
+      {
+        "label": "Compatibilidad",
+        "value": "ATX / Micro-ATX / Mini-ITX / BTF"
+      },
+      {
+        "label": "Diseño",
+        "value": "Panorámico 270° con vidrio templado de 4 mm"
+      },
+      {
+        "label": "Refrigeración",
+        "value": "6× ventiladores ARGB de 120 mm incluidos + controlador"
+      },
+      {
+        "label": "Soporte de ventiladores",
+        "value": "Hasta 9× 120 mm"
+      },
+      {
+        "label": "Refrigeración líquida",
+        "value": "Hasta 360 mm superior / 240 mm lateral / 120 mm trasero"
+      },
+      {
+        "label": "GPU máxima",
+        "value": "Hasta 410 mm"
+      },
+      {
+        "label": "Disipador CPU",
+        "value": "Hasta 165 mm"
+      },
+      {
+        "label": "Almacenamiento",
+        "value": "1× HDD 3.5\" + 3× SSD 2.5\""
+      },
+      {
+        "label": "Conexiones",
+        "value": "1× USB 3.0 + 1× USB Type-C + 1× USB 2.0 + Audio/Mic"
+      },
+      {
+        "label": "Ranuras de expansión",
+        "value": "7 PCI"
+      },
+      {
+        "label": "Fuente de poder",
+        "value": "ATX / No incluida"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/chassis-lumina.webp",
+    "gallery": [
+      "/images/products/chassis-lumina.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-pc-cha-004",
+    "slug": "kol-pc-cha-004",
+    "sku": "KOL-PC-CHA-004",
+    "name": "Chasis ESGAMING Edgeflow (N8)",
+    "model": "N8",
+    "brandSlug": "esgaming",
+    "brandName": "ESGAMING",
+    "categorySlug": "componentes-computadores",
+    "categoryName": "Componentes de computadores",
+    "subcategory": "Chasises y gabinetes",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Chasis ESGAMING Edgeflow (N8)",
+    "quickHighlights": [
+      "Formato: Full Tower",
+      "Compatibilidad: ATX / Micro-ATX / Mini-ITX / BTF",
+      "Diseño: Panorámico 270° + vidrio templado de 4 mm + doble cámara"
+    ],
+    "specs": [
+      {
+        "label": "Formato",
+        "value": "Full Tower"
+      },
+      {
+        "label": "Compatibilidad",
+        "value": "ATX / Micro-ATX / Mini-ITX / BTF"
+      },
+      {
+        "label": "Diseño",
+        "value": "Panorámico 270° + vidrio templado de 4 mm + doble cámara"
+      },
+      {
+        "label": "Refrigeración",
+        "value": "3 módulo ARGB/PWM (2×360 mm + 1×240 mm) + controlador"
+      },
+      {
+        "label": "Soporte de ventiladores",
+        "value": "Hasta 11× 120 mm"
+      },
+      {
+        "label": "Refrigeración líquida",
+        "value": "Radiadores hasta 360 mm superior y lateral"
+      },
+      {
+        "label": "GPU máxima",
+        "value": "Hasta 415 mm"
+      },
+      {
+        "label": "Disipador CPU",
+        "value": "Hasta 160 mm"
+      },
+      {
+        "label": "Almacenamiento",
+        "value": "3× HDD 3.5\" + 2× SSD 2.5\""
+      },
+      {
+        "label": "Conexiones",
+        "value": "USB 3.0 + USB Type-C 20 Gbps + Audio/Mic 3.5 mm"
+      },
+      {
+        "label": "Ranuras de expansión",
+        "value": "7 PCI"
+      },
+      {
+        "label": "Fuente de poder",
+        "value": "ATX / No incluida"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/chassis-edgeflow.webp",
+    "gallery": [
+      "/images/products/chassis-edgeflow.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-mob-mga-005",
+    "slug": "kol-mob-mga-005",
+    "sku": "KOL-MOB-MGA-005",
+    "name": "Mesa motorizada negra",
+    "model": "",
+    "brandSlug": "propias",
+    "brandName": "PROPIAS",
+    "categorySlug": "mesas",
+    "categoryName": "Mesas gaming y de oficina",
+    "subcategory": "Mesas motorizadas",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Escritorio gamer / oficina motorizado",
+    "quickHighlights": [
+      "Tipo: Escritorio gamer / oficina motorizado",
+      "Dimensiones del tablero: 1600 × 700 mm (160 × 70 cm)",
+      "Grosor del tablero: 18 mm"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Escritorio gamer / oficina motorizado"
+      },
+      {
+        "label": "Dimensiones del tablero",
+        "value": "1600 × 700 mm (160 × 70 cm)"
+      },
+      {
+        "label": "Grosor del tablero",
+        "value": "18 mm"
+      },
+      {
+        "label": "Superficie",
+        "value": "Tablero de una sola pieza"
+      },
+      {
+        "label": "Acabado",
+        "value": "Fifibra de carbono color negro"
+      },
+      {
+        "label": "Ajuste de altura",
+        "value": "Eléctrico / Motorizado"
+      },
+      {
+        "label": "Sistema",
+        "value": "1 motor"
+      },
+      {
+        "label": "Estructura",
+        "value": "2 patas"
+      },
+      {
+        "label": "Capacidad de uso",
+        "value": "Monitores, PC y periféricos"
+      },
+      {
+        "label": "Accesorios incluidos",
+        "value": "Portavasos + soporte para audífonos"
+      },
+      {
+        "label": "Uso recomendado",
+        "value": "Gaming, oficina y estación de trabajo"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/mesa-motorizada-negra.webp",
+    "gallery": [
+      "/images/products/mesa-motorizada-negra.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-mob-mga-006",
+    "slug": "kol-mob-mga-006",
+    "sku": "KOL-MOB-MGA-006",
+    "name": "Mesa motorizada café",
+    "model": "",
+    "brandSlug": "propias",
+    "brandName": "PROPIAS",
+    "categorySlug": "mesas",
+    "categoryName": "Mesas gaming y de oficina",
+    "subcategory": "Mesas motorizadas",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Escritorio gamer / oficina motorizado",
+    "quickHighlights": [
+      "Tipo: Escritorio gamer / oficina motorizado",
+      "Dimensiones del tablero: 1600 × 700 mm (160 × 70 cm)",
+      "Grosor del tablero: 18 mm"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Escritorio gamer / oficina motorizado"
+      },
+      {
+        "label": "Dimensiones del tablero",
+        "value": "1600 × 700 mm (160 × 70 cm)"
+      },
+      {
+        "label": "Grosor del tablero",
+        "value": "18 mm"
+      },
+      {
+        "label": "Superficie",
+        "value": "Tablero de una sola pieza"
+      },
+      {
+        "label": "Acabado",
+        "value": "Fifibra de carbono color negro"
+      },
+      {
+        "label": "Ajuste de altura",
+        "value": "Eléctrico / Motorizado"
+      },
+      {
+        "label": "Sistema",
+        "value": "1 motor"
+      },
+      {
+        "label": "Estructura",
+        "value": "2 patas"
+      },
+      {
+        "label": "Capacidad de uso",
+        "value": "Monitores, PC y periféricos"
+      },
+      {
+        "label": "Accesorios incluidos",
+        "value": "Portavasos + soporte para audífonos"
+      },
+      {
+        "label": "Uso recomendado",
+        "value": "Gaming, oficina y estación de trabajo"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/specimens/desk-motorized.svg",
+    "gallery": [],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-mob-sga-004",
+    "slug": "kol-mob-sga-004",
+    "sku": "KOL-MOB-SGA-004",
+    "name": "Silla gaming VALK NV-9499",
+    "model": "NV-9499",
+    "brandSlug": "valk",
+    "brandName": "VALK",
+    "categorySlug": "sillas",
+    "categoryName": "Sillas gaming y de oficina",
+    "subcategory": "Sillas gaming",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Silla gamer estilo Racing / Color: Negro",
+    "quickHighlights": [
+      "Tipo: Silla gamer estilo Racing / Color: Negro",
+      "Respaldo: Reclinable de 90° a 135°",
+      "Reposabrazos: 2D en PU + metal"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Silla gamer estilo Racing / Color: Negro"
+      },
+      {
+        "label": "Respaldo",
+        "value": "Reclinable de 90° a 135°"
+      },
+      {
+        "label": "Reposabrazos",
+        "value": "2D en PU + metal"
+      },
+      {
+        "label": "Ajuste",
+        "value": "Altura regulable + mecanismo de inclinación/ Tapizado: PU + tela"
+      },
+      {
+        "label": "Dimensiones",
+        "value": "68 Ancho × 128cm Alto × 65 Profundidad"
+      },
+      {
+        "label": "Base",
+        "value": "Metálica negra de 350 mm / 5 puntos"
+      },
+      {
+        "label": "Ruedas",
+        "value": "Giratorias de 360 grados. /NV-9480"
+      },
+      {
+        "label": "Diseño",
+        "value": "Logo de dragón + detalles bordados"
+      },
+      {
+        "label": "Uso recomendado",
+        "value": "Gaming, streaming, oficina y estaciones de trabajo"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/silla-valk-nv9499.webp",
+    "gallery": [
+      "/images/products/silla-valk-nv9499.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-mob-sof-010",
+    "slug": "kol-mob-sof-010",
+    "sku": "KOL-MOB-SOF-010",
+    "name": "Silla de oficina Nova NV-2704 negra",
+    "model": "NV-2704",
+    "brandSlug": "nova",
+    "brandName": "Nova",
+    "categorySlug": "sillas",
+    "categoryName": "Sillas gaming y de oficina",
+    "subcategory": "Sillas de oficina",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Silla gerencial ejecutiva / Color: Negro",
+    "quickHighlights": [
+      "Tipo: Silla gerencial ejecutiva / Color: Negro",
+      "Respaldo: Reclinable + respaldo alto acolchado",
+      "Reposabrazos: Acolchados con estructura negra"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Silla gerencial ejecutiva / Color: Negro"
+      },
+      {
+        "label": "Respaldo",
+        "value": "Reclinable + respaldo alto acolchado"
+      },
+      {
+        "label": "Reposabrazos",
+        "value": "Acolchados con estructura negra"
+      },
+      {
+        "label": "Ajuste",
+        "value": "Altura regulable + mecanismo de 2 palancas / Tapizado: PU + PVC"
+      },
+      {
+        "label": "Dimensiones",
+        "value": "67 cm Ancho × 123 cm Alto × 68 cm Profundidad"
+      },
+      {
+        "label": "Reposapiés",
+        "value": "Integrado y extensible"
+      },
+      {
+        "label": "Base",
+        "value": "Nylon negro de 350 mm / 5 puntos"
+      },
+      {
+        "label": "Pistón",
+        "value": "Gas Clase 3 de 80 mm"
+      },
+      {
+        "label": "Ruedas",
+        "value": "Negras / Giratorias 360°"
+      },
+      {
+        "label": "Uso recomendado",
+        "value": "Oficina, home oﬃce, estudio y despachos ejecutivos"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/silla-nova-nv2704.webp",
+    "gallery": [
+      "/images/products/silla-nova-nv2704.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-gam-per-007",
+    "slug": "kol-gam-per-007",
+    "sku": "KOL-GAM-PER-007",
+    "name": "Teclado mecánico AULA F75 azul y blanco",
+    "model": "F75",
+    "brandSlug": "aula",
+    "brandName": "AULA",
+    "categorySlug": "perifericos-accesorios",
+    "categoryName": "Periféricos y accesorios",
+    "subcategory": "Teclados",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Teclado mecánico inalámbrico 75%",
+    "quickHighlights": [
+      "Tipo: Teclado mecánico inalámbrico 75%",
+      "Teclas: 80 teclas",
+      "Conectividad: Bluetooth 5.0 + 2.4 GHz + USB-C"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Teclado mecánico inalámbrico 75%"
+      },
+      {
+        "label": "Teclas",
+        "value": "80 teclas"
+      },
+      {
+        "label": "Conectividad",
+        "value": "Bluetooth 5.0 + 2.4 GHz + USB-C"
+      },
+      {
+        "label": "Switches",
+        "value": "Mecánicos lineales LEOBOG / Hot-Swap 3 y 5 pines"
+      },
+      {
+        "label": "Iluminación",
+        "value": "RGB personalizable por tecla"
+      },
+      {
+        "label": "Estructura",
+        "value": "Gasket Mount + amortiguación acústica de 5 capas"
+      },
+      {
+        "label": "Batería",
+        "value": "4000 mAh recargable"
+      },
+      {
+        "label": "Anti-Ghosting",
+        "value": "NKRO completo"
+      },
+      {
+        "label": "Control",
+        "value": "Perilla multifunción para volumen, multimedia e iluminación"
+      },
+      {
+        "label": "Compatibilidad",
+        "value": "Diseño ANSI / ISO según versión"
+      },
+      {
+        "label": "Dimensiones",
+        "value": "322.7 × 143.2 × 43.1 mm"
+      },
+      {
+        "label": "Peso",
+        "value": "1.023 kg"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/aula-f75.webp",
+    "gallery": [
+      "/images/products/aula-f75.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-tec-con-001",
+    "slug": "kol-tec-con-001",
+    "sku": "KOL-TEC-CON-001",
+    "name": "Hub multifunción AIRSKY 10 en 1",
+    "model": "HC-87",
+    "brandSlug": "airsky",
+    "brandName": "AIRSKY",
+    "categorySlug": "perifericos-accesorios",
+    "categoryName": "Periféricos y accesorios",
+    "subcategory": "Hubs y conectividad",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Hub USB-C multifunción 10 en 1",
+    "quickHighlights": [
+      "Tipo: Hub USB-C multifunción 10 en 1",
+      "Salida de video: HDMI 4K a 30Hz",
+      "Red: Ethernet Gigabit"
+    ],
+    "specs": [
+      {
+        "label": "Tipo",
+        "value": "Hub USB-C multifunción 10 en 1"
+      },
+      {
+        "label": "Salida de video",
+        "value": "HDMI 4K a 30Hz"
+      },
+      {
+        "label": "Red",
+        "value": "Ethernet Gigabit"
+      },
+      {
+        "label": "Carga",
+        "value": "Power Delivery hasta 100W"
+      },
+      {
+        "label": "Puertos USB",
+        "value": "USB 3.0 + USB 2.0"
+      },
+      {
+        "label": "Lectores",
+        "value": "SD + TF"
+      },
+      {
+        "label": "Audio",
+        "value": "Salida 3.5 mm"
+      },
+      {
+        "label": "Conexión principal",
+        "value": "USB Type-C"
+      },
+      {
+        "label": "Uso recomendado",
+        "value": "Portátiles, tablets y dispositivos USB-C compatibles"
+      },
+      {
+        "label": "Función",
+        "value": "Expansión de puertos para trabajo, estudio y productividad"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/airsky-hc87.webp",
+    "gallery": [
+      "/images/products/airsky-hc87.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
+  },
+  {
+    "id": "prod-kol-tec-mon-003",
+    "slug": "kol-tec-mon-003",
+    "sku": "KOL-TEC-MON-003",
+    "name": "Monitor FLOOP M27S7T de 27 pulgadas",
+    "model": "M27S7T",
+    "brandSlug": "floop",
+    "brandName": "FLOOP",
+    "categorySlug": "monitores",
+    "categoryName": "Monitores",
+    "subcategory": "Monitores gaming",
+    "availability": "Consultar disponibilidad",
+    "isNewImport": false,
+    "isFeatured": true,
+    "importBatchLabel": "",
+    "shortCommercialHook": "",
+    "description": "Monitor FLOOP M27S7T de 27 pulgadas",
+    "quickHighlights": [
+      "Pantalla: 27\" IPS, QHD 2560 × 1440",
+      "Frecuencia / Respuesta: 180 Hz / 1 ms MPRT",
+      "VESA: 100 × 100 mm"
+    ],
+    "specs": [
+      {
+        "label": "Pantalla",
+        "value": "27\" IPS, QHD 2560 × 1440"
+      },
+      {
+        "label": "Frecuencia / Respuesta",
+        "value": "180 Hz / 1 ms MPRT"
+      },
+      {
+        "label": "VESA",
+        "value": "100 × 100 mm"
+      },
+      {
+        "label": "Ajuste de altura",
+        "value": "aprox. 10 cm"
+      },
+      {
+        "label": "Ergonomía",
+        "value": "PIVOT 90°, inclinación y giro horizontal"
+      },
+      {
+        "label": "Ángulo de visión",
+        "value": "178° H / 178° V"
+      },
+      {
+        "label": "Imagen",
+        "value": "contraste 1000:1, 1.07 mil mill. colores (8 bit + FRC)"
+      },
+      {
+        "label": "Conexiones",
+        "value": "2× HDMI 2.0 + 2× DisplayPort 1.4 + Audio 3.5 mm"
+      },
+      {
+        "label": "Tecnologías",
+        "value": "FreeSync, G-Sync, HDR, Flickery Low Blue Light"
+      },
+      {
+        "label": "Audio",
+        "value": "Parlantes integrados 2×3 W"
+      }
+    ],
+    "idealForProfiles": [],
+    "image": "/images/products/floop-m27s7t.webp",
+    "gallery": [
+      "/images/products/floop-m27s7t.webp"
+    ],
+    "showPublicPrice": false,
+    "wholesaleConditionsNote": "",
+    "isSampleReference": false
   }
 ]

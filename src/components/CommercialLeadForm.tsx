@@ -72,8 +72,7 @@ export function CommercialLeadForm({
       action="/api/leads"
       aria-labelledby={`${inquiryType}-heading`}
       onSubmit={handleSubmit}
-      className="field-surface"
-      style={{ backgroundColor: 'var(--surface)', padding: 'clamp(1.5rem, 3vw, 2.5rem)' }}
+      className="field-surface commercial-lead-form"
     >
       <h2 id={`${inquiryType}-heading`} className="section-head" style={{ fontSize: 'clamp(1.75rem, 2.5vw, 2.6rem)' }}>
         {heading}
@@ -163,9 +162,6 @@ export function CommercialLeadForm({
 
         <div className="form-field">
           <label htmlFor={`${inquiryType}-wa`}>WhatsApp comercial *</label>
-          <span id={`${inquiryType}-wa-hint`} className="field-hint">
-            Número activo para atención mayorista
-          </span>
           <input
             id={`${inquiryType}-wa`}
             name="whatsapp"
@@ -178,6 +174,9 @@ export function CommercialLeadForm({
             onChange={(e) => setWhatsapp(e.target.value)}
             data-error={`${inquiryType}-wa-err`}
           />
+          <span id={`${inquiryType}-wa-hint`} className="field-hint">
+            Número activo para atención mayorista
+          </span>
           <div id={`${inquiryType}-wa-err`} className="field-error-msg">
             <span role="img" aria-label="Error">!</span> Ingresa un número de WhatsApp válido.
           </div>
@@ -185,9 +184,6 @@ export function CommercialLeadForm({
 
         <div className="form-field">
           <label htmlFor={`${inquiryType}-email`}>Correo electrónico *</label>
-          <span id={`${inquiryType}-email-hint`} className="field-hint">
-            Formato: compras@tunegocio.com
-          </span>
           <input
             id={`${inquiryType}-email`}
             name="email"
@@ -200,6 +196,9 @@ export function CommercialLeadForm({
             onChange={(e) => setEmail(e.target.value)}
             data-error={`${inquiryType}-email-err`}
           />
+          <span id={`${inquiryType}-email-hint`} className="field-hint">
+            Formato: compras@tunegocio.com
+          </span>
           <div id={`${inquiryType}-email-err`} className="field-error-msg">
             <span role="img" aria-label="Error">!</span> Escribe un correo válido como compras@tunegocio.com.
           </div>

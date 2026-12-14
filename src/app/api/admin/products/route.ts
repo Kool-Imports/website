@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getAdminSession } from '@/lib/auth';
 import { createProductInStore, readProducts } from '@/lib/storage';
-import { BRANDS } from '@/data/brands';
+import { getCatalogBrands } from '@/data/portfolio';
 import { CATEGORIES } from '@/data/categories';
 import type { AvailabilityStatus, ProductSpec } from '@/types/catalog';
 
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const brand = BRANDS.find((b) => b.slug === brandSlug);
+    const brand = getCatalogBrands([]).find((b) => b.slug === brandSlug);
     const category = CATEGORIES.find((c) => c.slug === categorySlug);
     const brandName = brand?.name || String(body.brandName || brandSlug).toUpperCase();
     const categoryName = category?.name || String(body.categoryName || categorySlug);

@@ -44,36 +44,20 @@ export default function DistribuidoresPage() {
         </div>
 
         <div className="wrap" style={{ marginTop: '3rem' }}>
-          <div className="pillars-grid">
-            {WHOLESALE_ADVANTAGES.map((adv, idx) => (
-              <article
-                key={adv.title}
-                className={`pillar-panel pillar-panel--${(idx % 4) + 1}`}
-                data-reveal=""
-              >
-                <h2 className="item-title">{adv.title}</h2>
-                <p
-                  className="caption"
-                  style={{
-                    color:
-                      idx === 0
-                        ? 'var(--muted-on-dark)'
-                        : idx === 3
-                        ? 'var(--accent-ink)'
-                        : 'var(--muted)',
-                  }}
-                >
-                  {adv.text}
-                </p>
+          <div className="distributor-advantages">
+            {WHOLESALE_ADVANTAGES.map(({ title, text }) => (
+              <article key={title}>
+                <h2 className="item-title">{title}</h2>
+                <p className="muted">{text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-band field-surface" aria-labelledby="profiles-and-form-heading">
-        <div className="wrap grid-12" style={{ rowGap: '2.5rem', alignItems: 'start' }}>
-          <div className="col-5">
+      <section id="cuenta-comercial" className="v2-section v2-section--tinted" aria-labelledby="profiles-and-form-heading">
+        <div className="wrap distributor-account">
+          <div className="distributor-profiles">
             <h2 id="profiles-and-form-heading" className="section-head">
               ¿A quién abastecemos?
             </h2>
@@ -107,7 +91,7 @@ export default function DistribuidoresPage() {
             </ul>
           </div>
 
-          <div className="col-7">
+          <div className="distributor-form">
             <CommercialLeadForm
               inquiryType="registro-distribuidor"
               heading="Solicitud de cuenta comercial"

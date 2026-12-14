@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { KoolLogo } from '@/components/KoolBrand';
@@ -21,19 +21,9 @@ const MOBILE_EXTRA_LINKS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const { totalReferences, openDrawer } = useQuote();
-  const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 28);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (typeof HTMLElement !== 'undefined' && !Object.hasOwn(HTMLElement.prototype, 'popover')) {
@@ -51,15 +41,11 @@ export function SiteHeader() {
     if (!header || !inner || !menu) return;
 
     let lastWidth = inner.clientWidth;
+    let layoutFrame = 0;
 
     const syncLayout = (forceMeasure = false) => {
       const currentWidth = inner.clientWidth;
-      const isCurrentlyWide = header.classList.contains('is-wide');
-
-      if (!forceMeasure && !isCurrentlyWide && currentWidth <= lastWidth) {
-        lastWidth = currentWidth;
-        return;
-      }
+      if (!forceMeasure && currentWidth === lastWidth) return;
       lastWidth = currentWidth;
 
       header.classList.add('is-measuring', 'is-wide');
@@ -82,10 +68,16 @@ export function SiteHeader() {
 
     syncLayout(true);
 
-    const ro = new ResizeObserver(() => syncLayout(false));
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(layoutFrame);
+      layoutFrame = requestAnimationFrame(() => syncLayout());
+    });
     ro.observe(inner);
 
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(layoutFrame);
+    };
   }, []);
 
   const handleLinkClick = () => {
@@ -107,7 +99,6 @@ export function SiteHeader() {
       <header
         ref={headerRef}
         className="site-header"
-        data-scrolled={isScrolled ? 'true' : undefined}
       >
         <div ref={innerRef} className="header-inner">
           <Link href="/" className="site-wordmark" aria-label="KOOL IMPORTS — Ir al inicio">

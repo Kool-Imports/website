@@ -4,6 +4,15 @@ export interface ValidationItem {
   note: string;
 }
 
+export const LEGAL_POLICIES: ReadonlyArray<{ label: string; href?: string }> = [
+  { label: 'Política de privacidad' },
+  { label: 'Política de tratamiento de datos personales' },
+  { label: 'Términos y condiciones' },
+  { label: 'Política de garantías' },
+  { label: 'Política de cambios y devoluciones' },
+  { label: 'Política de envíos' },
+];
+
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_E164?.trim() || '';
 
 export const SITE_CONFIG = {
@@ -24,6 +33,8 @@ export const SITE_CONFIG = {
     businessHoursPending: 'Lunes a viernes · Horario comercial por confirmar',
   },
   contact: {
+    // Referencia de la maqueta. Confirmar con Julieth antes de activar en producción.
+    whatsappPreviewE164: '573234649072',
     // Configurable en un único punto antes de salir a producción (Sección 23)
     whatsappE164:
       /^[1-9]\d{7,14}$/.test(whatsappNumber) && whatsappNumber !== '573000000000' ? whatsappNumber : '',
@@ -38,6 +49,7 @@ export const SITE_CONFIG = {
   businessProfiles: [
     'Distribuidor de tecnología',
     'Tienda de computadores y accesorios',
+    'Tiendas de celulares y accesorios',
     'Tienda especializada en gaming',
     'Vendedor de Mercado Libre / E-commerce',
     'Vendedor por Instagram y redes sociales',
