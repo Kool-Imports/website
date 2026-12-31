@@ -41,7 +41,7 @@ export function PortfolioBrands({ products, images }: { products: ProductEntity[
             className="portfolio-banner catalog-fade"
             aria-label={`${action} de ${brand.name}`}
           >
-            {banner ? (
+            {banner && (
               <img
                 className="portfolio-banner-image"
                 src={banner.src}
@@ -51,15 +51,14 @@ export function PortfolioBrands({ products, images }: { products: ProductEntity[
                 loading="lazy"
                 decoding="async"
               />
-            ) : (
-              <div className="portfolio-banner-copy">
-                <span className="v2-eyebrow">{brand.name}</span>
-                <h3>{brand.headline || `Portafolio ${brand.name}`}</h3>
-                <p>{brand.description || 'Consulta con un asesor las referencias disponibles para tu negocio.'}</p>
-                {brand.slug === 'propias' && <p>Mesas y sillas gaming, FLOOP, NOMAD y estuches Nintendo.</p>}
-                <span className="btn btn-primary btn-rounded">{action}</span>
-              </div>
             )}
+            <div className="portfolio-banner-copy">
+              <span className="v2-eyebrow">{brand.name}</span>
+              <h3>{brand.headline || `Portafolio ${brand.name}`}</h3>
+              <p>{brand.description || 'Consulta con un asesor las referencias disponibles para tu negocio.'}</p>
+              {brand.slug === 'propias' && <p>Mesas y sillas gaming, FLOOP, NOMAD y estuches Nintendo.</p>}
+              <span className="btn btn-primary btn-rounded">{action}</span>
+            </div>
           </Link>
         </div>
       </div>
