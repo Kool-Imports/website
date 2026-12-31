@@ -3,22 +3,16 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { matchesCatalogBrand, PORTFOLIO_BRANDS } from '@/data/portfolio';
+import { getPortfolioDefaultImages, homeGalleryKey } from '@/data/home-images';
+import type { HomeGalleries } from '@/data/home-images';
 import type { ProductEntity } from '@/types/catalog';
 
-const PORTFOLIO_PHOTOS: Record<string, string[]> = {
-  esgaming: ['chassis-zero-max', 'chassis-enkido', 'chassis-lumina', 'chassis-edgeflow'],
-  propias: ['mesa-motorizada-negra', 'silla-valk-nv9499', 'floop-m27s7t'],
-};
-
-export function PortfolioBrands({ products }: { products: ProductEntity[] }) {
+export function PortfolioBrands({ products, galleries }: { products: ProductEntity[]; galleries: HomeGalleries }) {
   const [selected, setSelected] = useState('esgaming');
   const brand = PORTFOLIO_BRANDS.find((item) => item.slug === selected) ?? PORTFOLIO_BRANDS[0];
-  const matchingProducts = products.filter((product) => matchesCatalogBrand(product, brand.slug));
-  const photos = matchingProducts
-    .filter((product) => !product.isSampleReference && product.image && !product.image.startsWith('/images/specimens/'))
-    .map((product) => ({ src: product.image, alt: product.name }));
-  const fallback = PORTFOLIO_PHOTOS[brand.slug] ?? (brand.image ? [brand.image] : []);
-  const media = photos.length ? photos : fallback.map((image) => ({ src: `/images/products/${image}.webp`, alt: '' }));
+  const hasProducts = products.some((product) => matchesCatalogBrand(product, brand.slug));
+  const customImages = galleries[homeGalleryKey('portfolio', brand.slug)];
+  const media = customImages?.length ? customImages : getPortfolioDefaultImages(brand, products);
 
   return (
     <section className="v2-section" id="marcas" aria-labelledby="brands-heading">
@@ -45,15 +39,15 @@ export function PortfolioBrands({ products }: { products: ProductEntity[] }) {
             <h3>{brand.headline || `Portafolio ${brand.name}`}</h3>
             <p>{brand.description || 'Consulta con un asesor las referencias disponibles para tu negocio.'}</p>
             {brand.slug === 'propias' && <p>Mesas y sillas gaming, FLOOP, NOMAD y estuches Nintendo.</p>}
-            {matchingProducts.length ? (
+            {hasProducts ? (
               <Link href={`/catalogo?marca=${brand.slug}`} className="btn btn-primary btn-rounded">Explorar referencias</Link>
             ) : (
               <Link href="/contacto" className="btn btn-primary btn-rounded">Consultar referencias</Link>
             )}
           </div>
-          <div className="portfolio-media catalog-fade" key={`${brand.slug}-media`} data-count={Math.min(media.length, 4)}>
-            {media.slice(0, 4).map((item) => (
-              <img key={item.src} src={item.src} alt={item.alt} width={300} height={230} loading="lazy" />
+          <div className="portfolio-media catalog-fade" key={`${brand.slug}-media`} data-count={media.length}>
+            {media.map(({ src, alt }, index) => (
+              <img key={`${index}-${src}`} src={src} alt={alt} width={300} height={230} loading="lazy" />
             ))}
             {!media.length && <span aria-hidden="true">{brand.name}</span>}
           </div>

@@ -2,38 +2,19 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { HOME_SHOWCASE, homeGalleryKey } from '@/data/home-images';
+import type { HomeGalleries } from '@/data/home-images';
 
-const SHOWCASE_ITEMS = [
-  {
-    label: 'ESGAMING', title: 'Chasises ESGAMING', detail: 'Exclusivo de Kool Imports',
-    href: '/catalogo?marca=esgaming',
-    photos: [
-      ['chassis-zero-max', 'ESGAMING Zero Max (F8)'],
-      ['chassis-enkido', 'ESGAMING Enkido (N7)'],
-      ['chassis-lumina', 'ESGAMING Lumina (BK03)'],
-      ['chassis-edgeflow', 'ESGAMING Edgeflow (N8)'],
-    ],
-  },
-  {
-    label: 'Mesas', title: 'Mesas gaming y de oficina', detail: 'Mesa motorizada en negro y café',
-    href: '/catalogo?categoria=mesas',
-    photos: [['mesa-motorizada-negra', 'Mesa motorizada negra']],
-  },
-  {
-    label: 'Sillas', title: 'Sillas gaming y de oficina', detail: 'VALK NV-9499 · Nova NV-2704',
-    href: '/catalogo?categoria=sillas',
-    photos: [['silla-valk-nv9499', 'Silla gaming VALK NV-9499'], ['silla-nova-nv2704', 'Silla de oficina Nova NV-2704 negra']],
-  },
-];
-
-export function HomeHeroPlinth() {
+export function HomeHeroPlinth({ galleries }: { galleries: HomeGalleries }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const blockClick = useRef(false);
-  const active = SHOWCASE_ITEMS[activeIndex];
+  const active = HOME_SHOWCASE[activeIndex];
+  const customImages = galleries[homeGalleryKey('hero', active.slug)];
+  const photos = customImages?.length ? customImages : active.photos;
 
   function move(offset: number) {
-    setActiveIndex((index) => (index + offset + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length);
+    setActiveIndex((index) => (index + offset + HOME_SHOWCASE.length) % HOME_SHOWCASE.length);
   }
 
   return (
@@ -60,9 +41,9 @@ export function HomeHeroPlinth() {
             touchStart.current = null;
           }}
         >
-          <div key={active.label} className="hero-showcase-photos catalog-fade" data-count={active.photos.length}>
-            {active.photos.map(([image, label]) => (
-              <img key={image} src={`/images/products/${image}.webp`} alt={label}
+          <div key={active.label} className="hero-showcase-photos catalog-fade" data-count={photos.length}>
+            {photos.map(({ src, alt }, index) => (
+              <img key={`${index}-${src}`} src={src} alt={alt}
                 width={300} height={230} decoding="async" fetchPriority={activeIndex === 0 ? 'high' : 'auto'} />
             ))}
           </div>
@@ -77,7 +58,7 @@ export function HomeHeroPlinth() {
           </button>
         </div>
         <div className="hero-showcase-tabs" role="group" aria-label="Líneas destacadas">
-          {SHOWCASE_ITEMS.map((item, index) => (
+          {HOME_SHOWCASE.map((item, index) => (
             <button key={item.label} className="hero-showcase-tab" type="button"
               aria-pressed={index === activeIndex} onClick={() => setActiveIndex(index)}>{item.label}</button>
           ))}

@@ -57,6 +57,14 @@ export function AdminShell({
           </Link>
 
           <Link
+            href="/admin/imagenes"
+            className={`admin-nav-link ${pathname === '/admin/imagenes' ? 'is-active' : ''}`}
+            aria-current={pathname === '/admin/imagenes' ? 'page' : undefined}
+          >
+            <span>Imágenes del inicio</span>
+          </Link>
+
+          <Link
             href="/admin/cotizaciones"
             className={`admin-nav-link ${pathname?.startsWith('/admin/cotizaciones') ? 'is-active' : ''}`}
           >

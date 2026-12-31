@@ -3,15 +3,8 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { randomUUID } from 'node:crypto';
 import { getAdminSession } from '@/lib/auth';
+import { MAX_UPLOAD_IMAGE_BYTES, UPLOAD_IMAGE_TYPES } from '@/lib/image-upload';
 import { PRODUCT_UPLOADS_DIR, slugify } from '@/lib/storage';
-
-const ALLOWED_TYPES: Record<string, string> = {
-  'image/jpeg': '.jpg',
-  'image/png': '.png',
-  'image/webp': '.webp',
-};
-
-const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export async function POST(request: Request) {
   const session = await getAdminSession();
@@ -29,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const ext = ALLOWED_TYPES[file.type];
+    const ext = UPLOAD_IMAGE_TYPES[file.type];
     if (!ext || file.size === 0) {
       return NextResponse.json(
         { ok: false, error: 'Selecciona una imagen JPG, PNG o WebP.' },
@@ -37,7 +30,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (file.size > MAX_BYTES) {
+    if (file.size > MAX_UPLOAD_IMAGE_BYTES) {
       return NextResponse.json(
         { ok: false, error: 'La imagen supera el límite máximo de 5 MB.' },
         { status: 400 }

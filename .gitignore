@@ -8,5 +8,6 @@ next-env.d.ts
 !.env.example
 /data/quotes.json
 /data/product-images/
+/data/home-images/
 /data/*.tmp
 /public/uploads/

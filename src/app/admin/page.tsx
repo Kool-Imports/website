@@ -47,6 +47,9 @@ export default async function AdminDashboardPage() {
           <Link href="/admin/productos?nuevo=1" className="admin-btn admin-btn-primary">
             + Registrar producto
           </Link>
+          <Link href="/admin/imagenes" className="admin-btn admin-btn-secondary">
+            Editar imágenes del inicio
+          </Link>
           <Link href="/admin/cotizaciones" className="admin-btn admin-btn-secondary">
             Ver cotizaciones
           </Link>

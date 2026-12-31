@@ -1,5 +1,6 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import { UPLOADED_IMAGE_FILENAME } from '@/lib/image-upload';
 import { PRODUCT_UPLOADS_DIR } from '@/lib/storage';
 
 const IMAGE_TYPES: Record<string, string> = {
@@ -10,7 +11,7 @@ const IMAGE_TYPES: Record<string, string> = {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ filename: string }> }) {
   const { filename } = await params;
-  const match = /^[a-z0-9-]{1,77}\.(jpg|png|webp)$/.exec(filename);
+  const match = UPLOADED_IMAGE_FILENAME.exec(filename);
   if (!match) return new Response(null, { status: 404 });
 
   try {
