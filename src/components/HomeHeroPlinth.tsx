@@ -10,8 +10,7 @@ export function HomeHeroPlinth({ galleries }: { galleries: HomeGalleries }) {
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const blockClick = useRef(false);
   const active = HOME_SHOWCASE[activeIndex];
-  const customImages = galleries[homeGalleryKey('hero', active.slug)];
-  const photos = customImages?.length ? customImages : active.photos;
+  const image = galleries[homeGalleryKey('hero', active.slug)]?.[0] ?? active.image;
 
   function move(offset: number) {
     setActiveIndex((index) => (index + offset + HOME_SHOWCASE.length) % HOME_SHOWCASE.length);
@@ -41,12 +40,14 @@ export function HomeHeroPlinth({ galleries }: { galleries: HomeGalleries }) {
             touchStart.current = null;
           }}
         >
-          <div key={active.label} className="hero-showcase-photos catalog-fade" data-count={photos.length}>
-            {photos.map(({ src, alt }, index) => (
-              <img key={`${index}-${src}`} src={src} alt={alt}
-                width={300} height={230} decoding="async" fetchPriority={activeIndex === 0 ? 'high' : 'auto'} />
-            ))}
-          </div>
+          <img
+            key={active.slug}
+            className="hero-showcase-image catalog-fade"
+            src={image.src}
+            alt={image.alt}
+            decoding="async"
+            fetchPriority={activeIndex === 0 ? 'high' : 'auto'}
+          />
         </Link>
         <div className="hero-showcase-info">
           <div aria-live="polite">

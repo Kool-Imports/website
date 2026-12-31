@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import Link from 'next/link';
-import { HOME_IMAGE_SECTIONS, homeGalleryKey, MAX_HOME_IMAGES, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
+import { HOME_IMAGE_SECTIONS, homeGalleryKey, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
 import type { HomeGalleries, HomeImage, HomeImageSection } from '@/data/home-images';
 import { MAX_UPLOAD_IMAGE_BYTES, UPLOAD_IMAGE_TYPES } from '@/lib/image-upload';
 
@@ -61,6 +61,8 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const slug = selected[section];
+  const { groups, maxImages } = HOME_IMAGE_SECTIONS[section];
+  const singleImage = maxImages === 1;
   const key = homeGalleryKey(section, slug);
   const saved = galleries[key];
   const draft = drafts[key];
@@ -128,7 +130,7 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
       <div className="admin-page-head">
         <div>
           <h1>Imágenes del inicio</h1>
-          <p>Cambia las fotos de la portada y de las marcas del portafolio.</p>
+          <p>Elige una imagen por pestaña de la portada y administra las fotos de cada marca.</p>
         </div>
         <Link href={section === 'portfolio' ? '/#marcas' : '/'} target="_blank" className="admin-btn admin-btn-secondary">
           Ver página de inicio ↗
@@ -162,7 +164,7 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
                 setFeedback(null);
               }}
             >
-              {HOME_IMAGE_SECTIONS[section].groups.map((group) => (
+              {groups.map((group) => (
                 <option key={group.slug} value={group.slug}>{group.label}</option>
               ))}
             </select>
@@ -172,17 +174,23 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
             <div className="admin-card-head admin-image-heading">
               <h2>Vista previa</h2>
               <span className="admin-pill admin-pill--muted">
-                {draft ? 'Cambios sin publicar' : (saved.length ? 'Imágenes personalizadas' : 'Imágenes de origen')}
+                {draft ? 'Cambios sin publicar' : (saved.length ? 'Personalizada' : 'De origen')}
               </span>
             </div>
-            <p className="admin-image-hint">Hasta {MAX_HOME_IMAGES} imágenes JPG, PNG o WebP de máximo 5 MB cada una.</p>
+            <p className="admin-image-hint">
+              {singleImage
+                ? 'Una imagen JPG, PNG o WebP de máximo 5 MB.'
+                : `Hasta ${maxImages} imágenes JPG, PNG o WebP de máximo 5 MB cada una.`}
+            </p>
             {images.length ? (
-              <ol className="admin-image-grid">
+              <ol className={`admin-image-grid${singleImage ? ' admin-image-grid--single' : ''}`}>
                 {images.map((image, index) => (
                   <li className="admin-image-slot" key={index}>
                     <ImagePreview image={image} />
                     <div className="admin-field">
-                      <label htmlFor={`home-image-alt-${index}`}>Descripción de la imagen {index + 1} (opcional)</label>
+                      <label htmlFor={`home-image-alt-${index}`}>
+                        Descripción de la imagen{singleImage ? '' : ` ${index + 1}`} (opcional)
+                      </label>
                       <input
                         id={`home-image-alt-${index}`}
                         className="admin-input"
@@ -197,7 +205,11 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
                       />
                     </div>
                     <div className="admin-image-actions">
-                      <ImagePicker label="Cambiar imagen" name={`Cambiar imagen ${index + 1}`} onSelect={(file) => selectImage(file, index)} />
+                      <ImagePicker
+                        label="Cambiar imagen"
+                        name={singleImage ? 'Cambiar imagen' : `Cambiar imagen ${index + 1}`}
+                        onSelect={(file) => selectImage(file, index)}
+                      />
                       {images.length > 1 && (
                         <button
                           type="button"
@@ -219,7 +231,7 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
           </div>
 
           <div className="admin-image-actions">
-            {images.length < MAX_HOME_IMAGES && (
+            {images.length < maxImages && (
               <ImagePicker label="+ Agregar imagen" name="Agregar imagen" onSelect={(file) => selectImage(file, images.length)} />
             )}
             {(draft ? draft.length > 0 : saved.length > 0) && (
@@ -231,7 +243,7 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
                   setFeedback(null);
                 }}
               >
-                Recuperar imágenes de origen
+                {singleImage ? 'Recuperar imagen de origen' : 'Recuperar imágenes de origen'}
               </button>
             )}
           </div>

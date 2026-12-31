@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { PRODUCTS } from '@/data/products';
-import { HOME_IMAGE_GROUPS, homeGalleryKey } from '@/data/home-images';
+import { HOME_IMAGE_GROUPS, HOME_IMAGE_SECTIONS, homeGalleryKey } from '@/data/home-images';
 import type { HomeGalleries, HomeImage, HomeImageSection } from '@/data/home-images';
 import type { ProductEntity, StoredQuote } from '@/types/catalog';
 
@@ -67,8 +67,10 @@ export function slugify(text: string): string {
     .slice(0, 80);
 }
 
-export function readHomeGallery(section: HomeImageSection, slug: string) {
-  return readCollection<HomeImage>(path.join(HOME_IMAGES_DIR, `${homeGalleryKey(section, slug)}.json`), []);
+export async function readHomeGallery(section: HomeImageSection, slug: string) {
+  const file = path.join(HOME_IMAGES_DIR, `${homeGalleryKey(section, slug)}.json`);
+  const images = await readCollection<HomeImage>(file, []);
+  return images.slice(0, HOME_IMAGE_SECTIONS[section].maxImages);
 }
 
 export async function readHomeGalleries(): Promise<HomeGalleries> {

@@ -2,7 +2,7 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
-import { getHomeDefaultImages, HOME_IMAGE_GROUPS, MAX_HOME_IMAGES, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
+import { getHomeDefaultImages, HOME_IMAGE_GROUPS, HOME_IMAGE_SECTIONS, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
 import type { HomeImage } from '@/data/home-images';
 import { getAdminSession } from '@/lib/auth';
 import { UPLOADED_IMAGE_FILENAME } from '@/lib/image-upload';
@@ -30,8 +30,16 @@ export async function PUT(request: Request) {
   const payload: { section?: unknown; slug?: unknown; images?: unknown } | null =
     await request.json().catch(() => null);
   const group = HOME_IMAGE_GROUPS.find(({ section, slug }) => section === payload?.section && slug === payload.slug);
-  if (!group || !Array.isArray(payload?.images) || payload.images.length > MAX_HOME_IMAGES) {
-    return NextResponse.json({ ok: false, error: 'Selecciona una pestaña y hasta cuatro imágenes.' }, { status: 400 });
+  if (!group || !Array.isArray(payload?.images)) {
+    return NextResponse.json({ ok: false, error: 'Selecciona una pestaña y revisa las imágenes.' }, { status: 400 });
+  }
+
+  const { maxImages } = HOME_IMAGE_SECTIONS[group.section];
+  if (payload.images.length > maxImages) {
+    const error = group.section === 'hero'
+      ? 'Cada pestaña de la portada admite una sola imagen.'
+      : `Selecciona hasta ${maxImages} imágenes para esta marca.`;
+    return NextResponse.json({ ok: false, error }, { status: 400 });
   }
 
   const images: HomeImage[] = [];

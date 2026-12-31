@@ -568,6 +568,15 @@
   list-style: none;
 }
 
+.admin-image-grid--single {
+  grid-template-columns: minmax(0, 26rem);
+}
+
+.admin-image-grid--single .admin-image-preview {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
 .admin-image-slot {
   display: grid;
   gap: 0.65rem;

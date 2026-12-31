@@ -4038,7 +4038,7 @@ dialog::backdrop {
 
 .portfolio-copy h3 { font-size: clamp(1.45rem, 3vw, 2.6rem); line-height: 1.05; }
 .portfolio-copy p { color: var(--muted); margin: 0; }
-.portfolio-media, .hero-showcase-photos {
+.portfolio-media {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: minmax(0, 1fr);
@@ -4046,14 +4046,22 @@ dialog::backdrop {
   gap: 0.6rem;
   padding: clamp(0.55rem, 1.6vw, 1.25rem);
   background: linear-gradient(145deg, #f7faff, #dce9fc);
+  height: 23rem;
 }
-.portfolio-media[data-count='0'], .portfolio-media[data-count='1'],
-.hero-showcase-photos[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
-.portfolio-media { height: 23rem; }
-.portfolio-media img, .hero-showcase-photos img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.portfolio-media[data-count='0'], .portfolio-media[data-count='1'] { grid-template-columns: minmax(0, 1fr); }
+.portfolio-media img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .portfolio-media span { text-align: center; font-size: clamp(2rem, 6vw, 5rem); font-weight: 700; color: var(--accent-text); }
-.hero-showcase-gallery { touch-action: pan-y; }
-.hero-showcase-photos { height: 100%; }
+.hero-showcase-gallery {
+  touch-action: pan-y;
+  background: linear-gradient(145deg, #f7faff, #dce9fc);
+}
+.hero-showcase-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
 .hero-showcase-info { min-height: 6.6rem; }
 .catalog-fade { animation: catalog-fade 260ms ease-out both; }
 @keyframes catalog-fade { from { opacity: 0.45; } to { opacity: 1; } }
