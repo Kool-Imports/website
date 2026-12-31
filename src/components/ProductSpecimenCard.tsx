@@ -26,73 +26,56 @@ const TILE_ROTATION = [
 ] as const;
 
 export function ProductSpecimenCard({ product, tileIndex = 0, compact = false, commercial = false }: ProductSpecimenCardProps) {
-  const price = publicPrice(product);
+  const price = commercial ? publicPrice(product) : undefined;
   const tileClass = TILE_ROTATION[tileIndex % TILE_ROTATION.length];
+  const href = `/catalogo/${product.slug}`;
+  const quoteProduct = toPublicProduct(product);
+  const availability = product.isSampleReference ? 'Referencia de muestra' : product.availability;
+  const availabilityTone = product.isSampleReference
+    ? 'availability-tag specimen-card-status--sample'
+    : getAvailabilityTone(product.availability);
 
   return (
     <article className={compact ? 'specimen-card specimen-card--compact' : 'specimen-card'} data-reveal={commercial ? undefined : ""}>
-      <div>
-        <Link
-          href={`/catalogo/${product.slug}`}
-          style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-        >
-          <div className={`specimen-tile ${tileClass}`} style={{ aspectRatio: '4 / 3.4' }}>
-            <img
-              src={product.image}
-              alt={product.name}
-              width={420}
-              height={360}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+      <div className={`specimen-card-media ${tileClass}`}>
+        <Link href={href} className="specimen-card-image-link">
+          <img src={product.image} alt={product.name} width={420} height={360} loading="lazy" decoding="async" />
         </Link>
-
-        <div className="specimen-card-meta">
-          <span className={getAvailabilityTone(product.availability)}>{product.isSampleReference ? 'Referencia de muestra' : product.availability}</span>
-          <span className="caption muted tabular">
-            {product.brandName} · {product.sku}
-          </span>
-        </div>
-
-        <h3 className="item-title specimen-card-title">
-          <Link
-            href={`/catalogo/${product.slug}`}
-            style={{ textDecoration: 'none', color: 'inherit' }}
-          >
-            {product.name}
-          </Link>
-        </h3>
-
-        {(!compact || commercial) && (
-          <>
-            {!compact && <p className="muted" style={{ marginTop: '0.45rem' }}>
-              {product.shortCommercialHook}
-            </p>}
-            <ul className="specimen-card-highlights">
-              {product.quickHighlights.slice(0, 3).map((highlight) => (
-                <li key={highlight} className="caption">
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+        <span className={`specimen-card-status ${availabilityTone}`}>{availability}</span>
       </div>
 
-      {commercial && (
-        <p className="specimen-public-price">
-          <strong>{price === undefined ? 'Consultar precios' : formatPrice(price)}</strong>
-          {price !== undefined && <span className="caption muted">Por unidad · Antes de IVA</span>}
-        </p>
-      )}
-      <div className="specimen-card-actions">
-        <QuickAddQuoteButton product={toPublicProduct(product)} variant="primary" size="small" />
-        {commercial && SITE_CONFIG.contact.whatsappE164 ? (
-          <ProductWhatsAppLink product={toPublicProduct(product)} />
-        ) : (
-          <Link href={`/catalogo/${product.slug}`} className="text-link caption">Ver ficha técnica</Link>
+      <div className="specimen-card-body">
+        <h3 className="item-title specimen-card-title">
+          <Link href={href}>{product.name}</Link>
+        </h3>
+        <div className="specimen-card-meta">
+          <span>{product.brandName}</span>
+          <span className="tabular">{product.sku}</span>
+        </div>
+
+        {!compact && product.shortCommercialHook && (
+          <p className="specimen-card-summary">{product.shortCommercialHook}</p>
         )}
+        {(!compact || commercial) && product.quickHighlights.length > 0 && (
+          <ul className="specimen-card-highlights">
+            {product.quickHighlights.slice(0, 3).map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
+        )}
+        <footer className="specimen-card-footer">
+          <div className="specimen-card-buy">
+            {commercial && (
+              <p className="specimen-public-price">
+                <strong>{price === undefined ? 'Consultar precios' : formatPrice(price)}</strong>
+                {price !== undefined && <span>COP por unidad · Antes de IVA</span>}
+              </p>
+            )}
+            <QuickAddQuoteButton product={quoteProduct} variant="primary" size="small" />
+          </div>
+          <div className="specimen-card-links">
+            <Link href={href} className="text-link caption">Ver ficha técnica</Link>
+            {commercial && SITE_CONFIG.contact.whatsappE164 && <ProductWhatsAppLink product={quoteProduct} />}
+          </div>
+        </footer>
       </div>
     </article>
   );

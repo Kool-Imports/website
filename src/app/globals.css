@@ -760,8 +760,7 @@ small {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a:hover .specimen-tile img,
-  .specimen-card:hover .specimen-tile img {
+  a:hover .specimen-tile img {
     transform: scale(1.035);
   }
 }
@@ -1468,90 +1467,179 @@ dialog::backdrop {
 }
 
 .specimen-card {
+  --specimen-card-padding: clamp(0.85rem, 1.4vw, 1.25rem);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 1rem;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
   background-color: var(--bg);
-  padding: 1.25rem;
+  color: var(--ink);
+  box-shadow: 0 5px 18px rgb(18 36 62 / 7%);
+  overflow-wrap: anywhere;
 }
 
-.specimen-card-meta,
-.specimen-card-actions {
+.specimen-card-media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: 1.1875rem 1.1875rem 0 0;
+  background-image:
+    radial-gradient(ellipse at 62% 54%, rgb(251 253 255 / 85%), transparent 68%),
+    linear-gradient(135deg, rgb(47 92 146 / 48%), transparent 78%);
+}
+
+.specimen-card-image-link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.9rem 8% 1.25rem;
+  border-radius: inherit;
+}
+
+.specimen-card-image-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 0.45rem;
+  object-fit: contain;
+  transition: transform 350ms var(--ease-out);
+}
+
+.specimen-card-status {
+  position: absolute;
+  inset-block-start: 0.7rem;
+  inset-inline-start: 0.7rem;
+  max-width: calc(100% - 1.4rem);
+  border-radius: 999px;
+  font-size: 0.73rem;
+  pointer-events: none;
+}
+
+.specimen-card-status--sample {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.specimen-card-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: -0.8rem;
+  padding: var(--specimen-card-padding);
+  border-radius: 1rem 1rem 1.1875rem 1.1875rem;
+  background: var(--bg);
+}
+
+.specimen-card-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 1rem + 0.65vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.specimen-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.specimen-card--compact .specimen-card-title {
+  font-size: clamp(1.07rem, 1rem + 0.42vw, 1.3rem);
+}
+
+.specimen-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.specimen-card-meta span {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.specimen-card-summary,
+.specimen-card-highlights {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.specimen-card-highlights {
+  display: grid;
+  gap: 0.2rem;
+  padding-inline-start: 1rem;
+}
+
+.specimen-card-highlights li::marker {
+  color: var(--accent-text);
+}
+
+.specimen-card-footer {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.specimen-card-buy,
+.specimen-card-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.25rem 0.6rem;
 }
 
-.specimen-card-meta {
-  gap: 0.5rem;
-  margin-top: 0.9rem;
+.specimen-card-buy .btn {
+  max-width: 100%;
+  padding-inline: 0.8rem;
+  border-radius: 0.65rem;
+  font-size: 0.82rem;
+  text-align: center;
+  white-space: normal;
 }
 
-.specimen-card-title {
-  margin-top: 0.55rem;
+.specimen-public-price {
+  display: grid;
+  flex: 1 0 6rem;
+  gap: 0.15rem;
+  margin: 0;
+  line-height: 1.25;
 }
 
-.specimen-card-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  list-style: none;
-  margin: 0.75rem 0 0;
-  padding: 0;
+.specimen-public-price strong {
+  font-size: 1rem;
 }
 
-.specimen-card-highlights li {
-  background-color: var(--surface);
-  padding: 0.2rem 0.55rem;
-}
-
-.specimen-card-actions {
-  gap: 0.6rem;
-  padding-top: 0.5rem;
-}
-
-.specimen-card--compact {
-  min-width: 0;
-  gap: 0.65rem;
-  padding: clamp(0.5rem, 1vw, 0.85rem);
-  overflow-wrap: anywhere;
-}
-
-.specimen-card--compact .specimen-card-meta {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  margin-top: 0.65rem;
-}
-
-.specimen-card--compact .availability-tag,
-.specimen-card--compact .specimen-card-meta .caption {
+.specimen-public-price span,
+.specimen-card-links .caption {
+  color: var(--muted);
   font-size: 0.75rem;
-  line-height: 1.3;
-  white-space: normal;
 }
 
-.specimen-card--compact .specimen-card-title {
-  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+@media (hover: hover) and (pointer: fine) {
+  .specimen-card-image-link:hover img {
+    transform: scale(1.045);
+  }
+
+  .specimen-card-title a:hover {
+    color: var(--accent-text);
+  }
 }
 
-.specimen-card--compact .specimen-card-actions {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.specimen-card--compact .specimen-card-actions .btn {
-  padding-inline: 0.4rem;
-  font-size: 0.8125rem;
-  text-align: center;
-  white-space: normal;
-}
-
-.specimen-card--compact .specimen-card-actions .text-link {
-  align-self: center;
-  text-align: center;
+@media (prefers-reduced-motion: reduce) {
+  .specimen-card-image-link img {
+    transition: none;
+  }
 }
 
 /* Ruta de operación — Baldosas ascendentes con fotografía real y video */
@@ -1968,8 +2056,8 @@ dialog::backdrop {
 
 .product-mosaic {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.625rem, 1.2vw, 1.1rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: clamp(0.85rem, 1.4vw, 1.3rem);
   margin-top: 2rem;
 }
 
@@ -2050,18 +2138,6 @@ dialog::backdrop {
 @media (min-width: 64rem) {
   .product-detail-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
-  }
-}
-
-@media (min-width: 48rem) {
-  .product-mosaic {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  .product-mosaic {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
@@ -3997,7 +4073,6 @@ dialog::backdrop {
 .home-catalog-results { margin-top: clamp(2rem, 5vw, 4.25rem); }
 .catalog-results-heading { margin-bottom: 1.1rem; font-size: clamp(1.5rem, 2.8vw, 2.25rem); }
 .catalog-price-note { margin-block: 1.1rem 0; }
-.specimen-public-price { display: grid; gap: 0.12rem; margin-top: auto; }
 .portfolio-choices {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
