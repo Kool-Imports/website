@@ -3,16 +3,17 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { matchesCatalogBrand, PORTFOLIO_BRANDS } from '@/data/portfolio';
-import { getPortfolioDefaultImages, homeGalleryKey } from '@/data/home-images';
-import type { HomeGalleries } from '@/data/home-images';
+import { getHomeDefaultImage, homeImageKey } from '@/data/home-images';
+import type { HomeImages } from '@/data/home-images';
 import type { ProductEntity } from '@/types/catalog';
 
-export function PortfolioBrands({ products, galleries }: { products: ProductEntity[]; galleries: HomeGalleries }) {
+export function PortfolioBrands({ products, images }: { products: ProductEntity[]; images: HomeImages }) {
   const [selected, setSelected] = useState('esgaming');
   const brand = PORTFOLIO_BRANDS.find((item) => item.slug === selected) ?? PORTFOLIO_BRANDS[0];
   const hasProducts = products.some((product) => matchesCatalogBrand(product, brand.slug));
-  const customImages = galleries[homeGalleryKey('portfolio', brand.slug)];
-  const media = customImages?.length ? customImages : getPortfolioDefaultImages(brand, products);
+  const banner = images[homeImageKey('portfolio', brand.slug)] ?? getHomeDefaultImage('portfolio', brand.slug);
+  const href = hasProducts ? `/catalogo?marca=${brand.slug}` : '/contacto';
+  const action = hasProducts ? 'Explorar referencias' : 'Consultar referencias';
 
   return (
     <section className="v2-section" id="marcas" aria-labelledby="brands-heading">
@@ -33,24 +34,33 @@ export function PortfolioBrands({ products, galleries }: { products: ProductEnti
             </button>
           ))}
         </div>
-        <div id="portfolio-brand-detail" className="portfolio-banner">
-          <div className="portfolio-copy catalog-fade" key={brand.slug} aria-live="polite">
-            <span className="v2-eyebrow">{brand.name}</span>
-            <h3>{brand.headline || `Portafolio ${brand.name}`}</h3>
-            <p>{brand.description || 'Consulta con un asesor las referencias disponibles para tu negocio.'}</p>
-            {brand.slug === 'propias' && <p>Mesas y sillas gaming, FLOOP, NOMAD y estuches Nintendo.</p>}
-            {hasProducts ? (
-              <Link href={`/catalogo?marca=${brand.slug}`} className="btn btn-primary btn-rounded">Explorar referencias</Link>
+        <div id="portfolio-brand-detail" aria-live="polite">
+          <Link
+            key={brand.slug}
+            href={href}
+            className="portfolio-banner catalog-fade"
+            aria-label={`${action} de ${brand.name}`}
+          >
+            {banner ? (
+              <img
+                className="portfolio-banner-image"
+                src={banner.src}
+                alt={banner.alt}
+                width={2944}
+                height={740}
+                loading="lazy"
+                decoding="async"
+              />
             ) : (
-              <Link href="/contacto" className="btn btn-primary btn-rounded">Consultar referencias</Link>
+              <div className="portfolio-banner-copy">
+                <span className="v2-eyebrow">{brand.name}</span>
+                <h3>{brand.headline || `Portafolio ${brand.name}`}</h3>
+                <p>{brand.description || 'Consulta con un asesor las referencias disponibles para tu negocio.'}</p>
+                {brand.slug === 'propias' && <p>Mesas y sillas gaming, FLOOP, NOMAD y estuches Nintendo.</p>}
+                <span className="btn btn-primary btn-rounded">{action}</span>
+              </div>
             )}
-          </div>
-          <div className="portfolio-media catalog-fade" key={`${brand.slug}-media`} data-count={media.length}>
-            {media.map(({ src, alt }, index) => (
-              <img key={`${index}-${src}`} src={src} alt={alt} width={300} height={230} loading="lazy" />
-            ))}
-            {!media.length && <span aria-hidden="true">{brand.name}</span>}
-          </div>
+          </Link>
         </div>
       </div>
     </section>

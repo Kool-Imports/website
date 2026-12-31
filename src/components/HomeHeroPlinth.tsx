@@ -2,15 +2,15 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { HOME_SHOWCASE, homeGalleryKey } from '@/data/home-images';
-import type { HomeGalleries } from '@/data/home-images';
+import { HOME_SHOWCASE, homeImageKey } from '@/data/home-images';
+import type { HomeImages } from '@/data/home-images';
 
-export function HomeHeroPlinth({ galleries }: { galleries: HomeGalleries }) {
+export function HomeHeroPlinth({ images }: { images: HomeImages }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const blockClick = useRef(false);
   const active = HOME_SHOWCASE[activeIndex];
-  const image = galleries[homeGalleryKey('hero', active.slug)]?.[0] ?? active.image;
+  const image = images[homeImageKey('hero', active.slug)] ?? active.image;
 
   function move(offset: number) {
     setActiveIndex((index) => (index + offset + HOME_SHOWCASE.length) % HOME_SHOWCASE.length);

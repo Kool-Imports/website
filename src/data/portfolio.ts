@@ -8,19 +8,18 @@ const brandProfiles: Array<{
   slug: string;
   name: string;
   headline?: string;
-  image?: string;
   logo?: string;
   description?: string;
 }> = [
-  { slug: 'esgaming', name: 'ESGAMING', headline: 'Componentes para ensamblaje', image: 'chassis-zero-max' },
-  { slug: 'aula', name: 'AULA', headline: 'Periféricos para gaming', image: 'aula-f75' },
-  { slug: 'airsky', name: 'AIRSKY', headline: 'Conectividad y accesorios', image: 'airsky-hc87' },
+  { slug: 'esgaming', name: 'ESGAMING', headline: 'Componentes para ensamblaje' },
+  { slug: 'aula', name: 'AULA', headline: 'Periféricos para gaming' },
+  { slug: 'airsky', name: 'AIRSKY', headline: 'Conectividad y accesorios' },
   { slug: 'monster', name: 'MONSTER' },
   { slug: 'magcubic', name: 'MAGCUBIC' },
   { slug: 'ldnio', name: 'LDNIO', headline: 'Carga y conectividad', description: 'Consulta cargadores y accesorios de conectividad para tu portafolio.' },
   { slug: 'veger', name: 'VEGER', headline: 'Energía portátil', description: 'Conoce las opciones de baterías externas y accesorios de carga.' },
   { slug: 'remax', name: 'REMAX', headline: 'Accesorios para el día a día', description: 'Consulta novedades en accesorios tecnológicos para tu tienda.' },
-  { slug: 'propias', name: 'PROPIAS', headline: 'Productos propios', image: 'floop-m27s7t' },
+  { slug: 'propias', name: 'PROPIAS', headline: 'Productos propios' },
 ];
 
 export const PORTFOLIO_BRANDS = brandProfiles.map((brand) => ({

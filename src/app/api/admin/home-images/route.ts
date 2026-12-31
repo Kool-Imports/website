@@ -2,11 +2,11 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
-import { getHomeDefaultImages, HOME_IMAGE_GROUPS, HOME_IMAGE_SECTIONS, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
+import { getHomeDefaultImage, HOME_IMAGE_GROUPS, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
 import type { HomeImage } from '@/data/home-images';
 import { getAdminSession } from '@/lib/auth';
 import { UPLOADED_IMAGE_FILENAME } from '@/lib/image-upload';
-import { PRODUCT_UPLOADS_DIR, readHomeGallery, readProducts, writeHomeGallery } from '@/lib/storage';
+import { PRODUCT_UPLOADS_DIR, readHomeImage, writeHomeImage } from '@/lib/storage';
 
 const UPLOAD_URL_PREFIX = '/api/product-images/';
 
@@ -31,46 +31,41 @@ export async function PUT(request: Request) {
     await request.json().catch(() => null);
   const group = HOME_IMAGE_GROUPS.find(({ section, slug }) => section === payload?.section && slug === payload.slug);
   if (!group || !Array.isArray(payload?.images)) {
-    return NextResponse.json({ ok: false, error: 'Selecciona una pestaña y revisa las imágenes.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'Selecciona una pestaña y revisa el archivo.' }, { status: 400 });
   }
 
-  const { maxImages } = HOME_IMAGE_SECTIONS[group.section];
-  if (payload.images.length > maxImages) {
+  if (payload.images.length > 1) {
     const error = group.section === 'hero'
       ? 'Cada pestaña de la portada admite una sola imagen.'
-      : `Selecciona hasta ${maxImages} imágenes para esta marca.`;
+      : 'Cada marca admite un solo banner.';
     return NextResponse.json({ ok: false, error }, { status: 400 });
   }
 
-  const images: HomeImage[] = [];
-  for (const image of payload.images) {
-    if (typeof image?.src !== 'string' || !image.src || typeof image.alt !== 'string') {
-      return NextResponse.json({ ok: false, error: 'Revisa las imágenes seleccionadas.' }, { status: 400 });
+  let image: HomeImage | null = null;
+  if (payload.images.length) {
+    const [selected] = payload.images;
+    if (typeof selected?.src !== 'string' || !selected.src || typeof selected.alt !== 'string') {
+      return NextResponse.json({ ok: false, error: 'Revisa la imagen seleccionada.' }, { status: 400 });
     }
-    images.push({ src: image.src, alt: image.alt.trim().slice(0, MAX_IMAGE_DESCRIPTION) });
+    image = { src: selected.src, alt: selected.alt.trim().slice(0, MAX_IMAGE_DESCRIPTION) };
   }
 
   try {
-    if (images.length) {
-      const [products, saved] = await Promise.all([
-        group.section === 'portfolio' ? readProducts() : [],
-        readHomeGallery(group.section, group.slug),
-      ]);
-      const defaults = getHomeDefaultImages(group.section, group.slug, products);
-      const existing = new Set([...defaults, ...saved].map(({ src }) => src));
-      const valid = await Promise.all(images.map(({ src }) => existing.has(src) || isStoredUpload(src)));
-      if (valid.includes(false)) {
+    if (image) {
+      const saved = await readHomeImage(group.section, group.slug);
+      const defaultImage = getHomeDefaultImage(group.section, group.slug);
+      if (image.src !== saved?.src && image.src !== defaultImage?.src && !await isStoredUpload(image.src)) {
         return NextResponse.json({
           ok: false,
-          error: 'Una imagen ya no está disponible. Vuelve a seleccionarla antes de publicar.',
+          error: 'La imagen ya no está disponible. Vuelve a seleccionarla antes de publicar.',
         }, { status: 400 });
       }
     }
 
-    await writeHomeGallery(group.section, group.slug, images);
+    await writeHomeImage(group.section, group.slug, image);
     revalidatePath('/');
-    return NextResponse.json({ ok: true, images });
+    return NextResponse.json({ ok: true, images: image ? [image] : [] });
   } catch {
-    return NextResponse.json({ ok: false, error: 'No se pudieron publicar las imágenes.' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: 'No se pudo publicar la imagen.' }, { status: 500 });
   }
 }

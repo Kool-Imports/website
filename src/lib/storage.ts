@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { promises as fs } from 'fs';
 import path from 'path';
 import { PRODUCTS } from '@/data/products';
-import { HOME_IMAGE_GROUPS, HOME_IMAGE_SECTIONS, homeGalleryKey } from '@/data/home-images';
-import type { HomeGalleries, HomeImage, HomeImageSection } from '@/data/home-images';
+import { HOME_IMAGE_GROUPS, homeImageKey } from '@/data/home-images';
+import type { HomeImage, HomeImages, HomeImageSection } from '@/data/home-images';
 import type { ProductEntity, StoredQuote } from '@/types/catalog';
 
 const configuredDataDir = process.env.KOOL_DATA_DIR;
@@ -67,25 +67,24 @@ export function slugify(text: string): string {
     .slice(0, 80);
 }
 
-export async function readHomeGallery(section: HomeImageSection, slug: string) {
-  const file = path.join(HOME_IMAGES_DIR, `${homeGalleryKey(section, slug)}.json`);
-  const images = await readCollection<HomeImage>(file, []);
-  return images.slice(0, HOME_IMAGE_SECTIONS[section].maxImages);
+export async function readHomeImage(section: HomeImageSection, slug: string) {
+  const file = path.join(HOME_IMAGES_DIR, `${homeImageKey(section, slug)}.json`);
+  const [image] = await readCollection<HomeImage>(file, []);
+  return image ?? null;
 }
 
-export async function readHomeGalleries(): Promise<HomeGalleries> {
+export async function readHomeImages(): Promise<HomeImages> {
   return Object.fromEntries(await Promise.all(
     HOME_IMAGE_GROUPS.map(async ({ section, slug }) => [
-      homeGalleryKey(section, slug),
-      await readHomeGallery(section, slug),
+      homeImageKey(section, slug),
+      await readHomeImage(section, slug),
     ] as const)
   ));
 }
 
-export function writeHomeGallery(section: HomeImageSection, slug: string, images: HomeImage[]) {
-  const key = homeGalleryKey(section, slug);
-  const file = path.join(HOME_IMAGES_DIR, `${key}.json`);
-  return serializeWrite(file, () => writeCollection(file, images));
+export function writeHomeImage(section: HomeImageSection, slug: string, image: HomeImage | null) {
+  const file = path.join(HOME_IMAGES_DIR, `${homeImageKey(section, slug)}.json`);
+  return serializeWrite(file, () => writeCollection(file, image ? [image] : []));
 }
 
 /* ============================================================================

@@ -1,18 +1,18 @@
 import { redirect } from 'next/navigation';
 import { AdminHomeImagesClient } from '@/components/admin/AdminHomeImagesClient';
 import { AdminShell } from '@/components/admin/AdminShell';
-import { getHomeDefaultImages, HOME_IMAGE_GROUPS, homeGalleryKey } from '@/data/home-images';
+import { getHomeDefaultImage, HOME_IMAGE_GROUPS, homeImageKey } from '@/data/home-images';
 import { getAdminSession } from '@/lib/auth';
-import { readHomeGalleries, readProducts, readQuotes } from '@/lib/storage';
+import { readHomeImages, readProducts, readQuotes } from '@/lib/storage';
 
 export default async function AdminHomeImagesPage() {
   const session = await getAdminSession();
   if (!session) redirect('/admin/login');
 
-  const [products, quotes, galleries] = await Promise.all([readProducts(), readQuotes(), readHomeGalleries()]);
+  const [products, quotes, images] = await Promise.all([readProducts(), readQuotes(), readHomeImages()]);
   const defaults = Object.fromEntries(HOME_IMAGE_GROUPS.map(({ section, slug }) => [
-    homeGalleryKey(section, slug),
-    getHomeDefaultImages(section, slug, products),
+    homeImageKey(section, slug),
+    getHomeDefaultImage(section, slug),
   ]));
 
   return (
@@ -21,7 +21,7 @@ export default async function AdminHomeImagesPage() {
       newQuotesCount={quotes.filter((quote) => quote.status === 'nueva').length}
       productsCount={products.length}
     >
-      <AdminHomeImagesClient defaults={defaults} initialGalleries={galleries} />
+      <AdminHomeImagesClient defaults={defaults} initialImages={images} />
     </AdminShell>
   );
 }

@@ -2,7 +2,7 @@ import { SITE_CONFIG } from '@/config/site';
 import Link from 'next/link';
 import { getCatalogBrands } from '@/data/portfolio';
 import { getPublishedCategories } from '@/data/categories';
-import { readHomeGalleries, readProducts } from '@/lib/storage';
+import { readHomeImages, readProducts } from '@/lib/storage';
 import { buildGeneralAdvisorWhatsAppUrl } from '@/lib/whatsapp';
 import { HomeHeroPlinth } from '@/components/HomeHeroPlinth';
 import { KoolLogoMark } from '@/components/KoolBrand';
@@ -38,7 +38,7 @@ const MERCHANT_PROFILES = [
 
 export default async function HomePage() {
   const categories = getPublishedCategories();
-  const [storedProducts, galleries] = await Promise.all([readProducts(), readHomeGalleries()]);
+  const [storedProducts, images] = await Promise.all([readProducts(), readHomeImages()]);
   const products = storedProducts.map(toPublicProduct);
 
   return (
@@ -108,7 +108,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <HomeHeroPlinth galleries={galleries} />
+          <HomeHeroPlinth images={images} />
         </div>
       </section>
 
@@ -136,7 +136,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <PortfolioBrands products={products} galleries={galleries} />
+      <PortfolioBrands products={products} images={images} />
 
       <section className="v2-section v2-section--tinted" aria-labelledby="why-kool-heading">
         <div className="wrap v2-origin-grid">

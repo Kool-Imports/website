@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import Link from 'next/link';
-import { HOME_IMAGE_SECTIONS, homeGalleryKey, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
-import type { HomeGalleries, HomeImage, HomeImageSection } from '@/data/home-images';
+import { HOME_IMAGE_SECTIONS, homeImageKey, MAX_IMAGE_DESCRIPTION } from '@/data/home-images';
+import type { HomeImage, HomeImages, HomeImageSection } from '@/data/home-images';
 import { MAX_UPLOAD_IMAGE_BYTES, UPLOAD_IMAGE_TYPES } from '@/lib/image-upload';
 
 type DraftImage = HomeImage & { file?: File };
@@ -25,16 +25,15 @@ function ImagePreview({ image }: { image: DraftImage }) {
   return <div className="admin-image-preview">{src && <img src={src} alt={image.alt} />}</div>;
 }
 
-function ImagePicker({ label, name, onSelect }: {
+function ImagePicker({ label, onSelect }: {
   label: string;
-  name: string;
   onSelect: (file: File) => void;
 }) {
   return (
     <label className="admin-btn admin-btn-secondary admin-btn-sm admin-image-picker">
       <input
         type="file"
-        aria-label={name}
+        aria-label={label}
         accept={Object.keys(UPLOAD_IMAGE_TYPES).join(',')}
         onChange={(event) => {
           const file = event.currentTarget.files?.[0];
@@ -47,79 +46,75 @@ function ImagePicker({ label, name, onSelect }: {
   );
 }
 
-export function AdminHomeImagesClient({ defaults, initialGalleries }: {
-  defaults: HomeGalleries;
-  initialGalleries: HomeGalleries;
+export function AdminHomeImagesClient({ defaults, initialImages }: {
+  defaults: HomeImages;
+  initialImages: HomeImages;
 }) {
   const [section, setSection] = useState<HomeImageSection>('hero');
   const [selected, setSelected] = useState({
     hero: HOME_IMAGE_SECTIONS.hero.groups[0].slug,
     portfolio: HOME_IMAGE_SECTIONS.portfolio.groups[0].slug,
   });
-  const [galleries, setGalleries] = useState(initialGalleries);
-  const [drafts, setDrafts] = useState<Record<string, DraftImage[] | undefined>>({});
+  const [images, setImages] = useState(initialImages);
+  const [drafts, setDrafts] = useState<Partial<Record<string, DraftImage | null>>>({});
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const slug = selected[section];
-  const { groups, maxImages } = HOME_IMAGE_SECTIONS[section];
-  const singleImage = maxImages === 1;
-  const key = homeGalleryKey(section, slug);
-  const saved = galleries[key];
+  const { groups } = HOME_IMAGE_SECTIONS[section];
+  const isBanner = section === 'portfolio';
+  const key = homeImageKey(section, slug);
+  const saved = images[key];
   const draft = drafts[key];
-  const images: DraftImage[] = draft
-    ? (draft.length ? draft : defaults[key])
-    : (saved.length ? saved : defaults[key]);
+  const hasDraft = draft !== undefined;
+  const image = (hasDraft ? draft : saved) ?? defaults[key];
 
-  function setDraft(value: DraftImage[] | undefined) {
+  function setDraft(value: DraftImage | null | undefined) {
     setDrafts((current) => ({ ...current, [key]: value }));
   }
 
-  function selectImage(file: File, index: number) {
+  function selectImage(file: File) {
     if (!file.size || !Object.hasOwn(UPLOAD_IMAGE_TYPES, file.type) || file.size > MAX_UPLOAD_IMAGE_BYTES) {
       setFeedback({ type: 'error', text: 'Elige una imagen JPG, PNG o WebP de máximo 5 MB.' });
       return;
     }
-    const next = [...images];
-    next[index] = { src: '', alt: '', file };
-    setDraft(next);
+    setDraft({ src: '', alt: '', file });
     setFeedback(null);
   }
 
   async function publish(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!draft || saving) return;
+    if (!hasDraft || saving) return;
     setSaving(true);
     setFeedback(null);
-    const pending = [...draft];
+    let pending = draft;
 
     try {
-      for (const [index, image] of pending.entries()) {
-        if (!image.file) continue;
+      if (pending?.file) {
         const form = new FormData();
-        form.set('file', image.file);
+        form.set('file', pending.file);
         const response = await fetch('/api/admin/upload', { method: 'POST', body: form });
         const uploaded = await response.json().catch(() => null);
         if (!response.ok || !uploaded?.ok || typeof uploaded.url !== 'string') {
           throw new Error(uploaded?.error || 'No se pudo subir la imagen.');
         }
-        pending[index] = { src: uploaded.url, alt: image.alt };
-        setDraft([...pending]);
+        pending = { src: uploaded.url, alt: pending.alt };
+        setDraft(pending);
       }
 
       const response = await fetch('/api/admin/home-images', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ section, slug, images: pending }),
+        body: JSON.stringify({ section, slug, images: pending ? [pending] : [] }),
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok || !result?.ok) {
-        throw new Error(result?.error || 'No se pudieron publicar las imágenes.');
+      if (!response.ok || !result?.ok || !Array.isArray(result.images)) {
+        throw new Error(result?.error || 'No se pudo publicar la imagen.');
       }
-      setGalleries((current) => ({ ...current, [key]: result.images }));
+      setImages((current) => ({ ...current, [key]: result.images[0] ?? null }));
       setDraft(undefined);
       setFeedback({ type: 'ok', text: 'Cambios publicados en la página de inicio.' });
     } catch (error) {
-      setFeedback({ type: 'error', text: error instanceof Error ? error.message : 'No se pudieron publicar las imágenes.' });
+      setFeedback({ type: 'error', text: error instanceof Error ? error.message : 'No se pudo publicar la imagen.' });
     } finally {
       setSaving(false);
     }
@@ -130,7 +125,7 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
       <div className="admin-page-head">
         <div>
           <h1>Imágenes del inicio</h1>
-          <p>Elige una imagen por pestaña de la portada y administra las fotos de cada marca.</p>
+          <p>Cambia las imágenes de portada y el banner completo de cada marca.</p>
         </div>
         <Link href={section === 'portfolio' ? '/#marcas' : '/'} target="_blank" className="admin-btn admin-btn-secondary">
           Ver página de inicio ↗
@@ -172,78 +167,53 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
 
           <div>
             <div className="admin-card-head admin-image-heading">
-              <h2>Vista previa</h2>
+              <h2>{isBanner ? 'Vista previa del banner' : 'Vista previa'}</h2>
               <span className="admin-pill admin-pill--muted">
-                {draft ? 'Cambios sin publicar' : (saved.length ? 'Personalizada' : 'De origen')}
+                {hasDraft ? 'Cambios sin publicar' : (saved ? 'Personalizado' : 'De origen')}
               </span>
             </div>
             <p className="admin-image-hint">
-              {singleImage
-                ? 'Una imagen JPG, PNG o WebP de máximo 5 MB.'
-                : `Hasta ${maxImages} imágenes JPG, PNG o WebP de máximo 5 MB cada una.`}
+              {isBanner
+                ? 'Una imagen horizontal JPG, PNG o WebP de máximo 5 MB. Proporción recomendada 4:1.'
+                : 'Una imagen JPG, PNG o WebP de máximo 5 MB.'}
             </p>
-            {images.length ? (
-              <ol className={`admin-image-grid${singleImage ? ' admin-image-grid--single' : ''}`}>
-                {images.map((image, index) => (
-                  <li className="admin-image-slot" key={index}>
-                    <ImagePreview image={image} />
-                    <div className="admin-field">
-                      <label htmlFor={`home-image-alt-${index}`}>
-                        Descripción de la imagen{singleImage ? '' : ` ${index + 1}`} (opcional)
-                      </label>
-                      <input
-                        id={`home-image-alt-${index}`}
-                        className="admin-input"
-                        value={image.alt}
-                        maxLength={MAX_IMAGE_DESCRIPTION}
-                        onChange={(event) => {
-                          const next = [...images];
-                          next[index] = { ...image, alt: event.currentTarget.value };
-                          setDraft(next);
-                          setFeedback(null);
-                        }}
-                      />
-                    </div>
-                    <div className="admin-image-actions">
-                      <ImagePicker
-                        label="Cambiar imagen"
-                        name={singleImage ? 'Cambiar imagen' : `Cambiar imagen ${index + 1}`}
-                        onSelect={(file) => selectImage(file, index)}
-                      />
-                      {images.length > 1 && (
-                        <button
-                          type="button"
-                          className="admin-btn admin-btn-secondary admin-btn-sm"
-                          aria-label={`Quitar imagen ${index + 1}`}
-                          onClick={() => {
-                            setDraft(images.filter((_, position) => position !== index));
-                            setFeedback(null);
-                          }}
-                        >
-                          Quitar
-                        </button>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : <p className="admin-image-empty">Esta pestaña aún no tiene imágenes. Agrega una para mostrarla en el inicio.</p>}
+            {image ? (
+              <div className={`admin-image-slot${isBanner ? ' admin-image-slot--banner' : ''}`}>
+                <ImagePreview image={image} />
+                <div className="admin-field">
+                  <label htmlFor="home-image-alt">Descripción de la imagen (opcional)</label>
+                  <input
+                    id="home-image-alt"
+                    className="admin-input"
+                    value={image.alt}
+                    maxLength={MAX_IMAGE_DESCRIPTION}
+                    onChange={(event) => {
+                      setDraft({ ...image, alt: event.currentTarget.value });
+                      setFeedback(null);
+                    }}
+                  />
+                </div>
+              </div>
+            ) : <p className="admin-image-empty">Esta marca aún no tiene banner.</p>}
           </div>
 
           <div className="admin-image-actions">
-            {images.length < maxImages && (
-              <ImagePicker label="+ Agregar imagen" name="Agregar imagen" onSelect={(file) => selectImage(file, images.length)} />
-            )}
-            {(draft ? draft.length > 0 : saved.length > 0) && (
+            <ImagePicker
+              label={isBanner ? (image ? 'Cambiar banner' : 'Subir banner') : 'Cambiar imagen'}
+              onSelect={selectImage}
+            />
+            {(hasDraft ? draft !== null : Boolean(saved)) && (
               <button
                 type="button"
                 className="admin-btn admin-btn-secondary admin-btn-sm"
                 onClick={() => {
-                  setDraft(saved.length ? [] : undefined);
+                  setDraft(saved ? null : undefined);
                   setFeedback(null);
                 }}
               >
-                {singleImage ? 'Recuperar imagen de origen' : 'Recuperar imágenes de origen'}
+                {isBanner
+                  ? (defaults[key] ? 'Recuperar banner de origen' : 'Volver a la ficha de la marca')
+                  : 'Recuperar imagen de origen'}
               </button>
             )}
           </div>
@@ -256,10 +226,10 @@ export function AdminHomeImagesClient({ defaults, initialGalleries }: {
         )}
 
         <div className="admin-image-actions">
-          <button type="submit" className="admin-btn admin-btn-primary" disabled={!draft || saving}>
+          <button type="submit" className="admin-btn admin-btn-primary" disabled={!hasDraft || saving}>
             {saving ? 'Publicando…' : 'Publicar cambios'}
           </button>
-          {draft && (
+          {hasDraft && (
             <button
               type="button"
               className="admin-btn admin-btn-secondary"
